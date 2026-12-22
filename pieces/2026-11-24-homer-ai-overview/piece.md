@@ -26,4 +26,10 @@ The overview video for Homer AI, a free course that builds a small GPT-style lan
 
 - **Status is draft** because the files that came with the video do not say it was published. If it already went out on LinkedIn, set `status: published`, `published` and `published_urls`.
 - **Personal voice.** The video and post speak for the owner personally ("Homer AI was created by Byron Thanopoulos", "I built Homer AI"), not for iCode as a team. That fits his own profile; an iCode-branded version would need the wording changed.
-- The owner's original LinkedIn text used Unicode look-alike bold letters; [post.md](post.md) uses the plain version, which the checks accept.
+- The owner's original LinkedIn text used Unicode look-alike bold letters; [post.md](post.md) uses the plain version, which the checks accept, with short plain-English explanations of each technical term added in brackets.
+
+## Owner to confirm before publishing
+
+- [ ] Each link in [post.md](post.md) is public and loads: https://github.com/IcodeNet/homer-ai, https://thankful-bay-0edf68503.7.azurestaticapps.net/ (Ask Byron), https://icodenet.github.io/enterprise-sovereign-hub/ (the field guide) and https://github.com/IcodeNet/langfuse-reporter.
+- [ ] Whether this video already went out on LinkedIn; if so, set `status: published`, `published` and `published_urls`.
+- [ ] The plain-English explanations added in brackets to the post read well in your voice.

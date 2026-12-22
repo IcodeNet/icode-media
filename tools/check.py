@@ -18,11 +18,17 @@ Every public text file (.md, .svg, .txt, .json, .yml, .yaml, .html, .csv, .vtt, 
 outside tools/ and .github/:
 - no Unicode look-alike letters (mathematical bold and italic, U+1D400 to U+1D7FF)
 - no marks that say a file is not meant to be public, no local folder paths, no secrets
-  (lists in tools/check-config.json)
+  (lists in tools/check-config.json; multi-word marks such as "do not publish" ignore capitals)
+
+Every file in tools/ and .github/ (except tools/check-config.json, which holds the lists):
+- no local folder paths and no secrets
 - no client or employer name. This repository is public, so the names are never written in it:
   they come from the MEDIA_FORBIDDEN_NAMES secret (comma-separated) or from
   tools/forbidden-names.local.txt (one per line, ignored by git). Matching ignores capital
-  letters and matches whole words only.
+  letters and matches whole words only. When the list is empty the names check is skipped
+  with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
+  or with --require-names, where an empty list fails the run: a green tick on main always means
+  the names were checked.
 
 It also reports each video's size and the total size of all media.
 """
@@ -31,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((Path(__file__).parent / "check-config.json").read_text())
+TOOL_SUFFIXES = {".py", ".sh", ".yml", ".yaml", ".json", ".md", ".txt", ".toml", ".cfg"}
 TEXT_SUFFIXES = {".md", ".svg", ".txt", ".json", ".yml", ".yaml", ".html", ".csv", ".vtt", ".srt"}
 MEDIA_SUFFIXES = {".mp4", ".mov", ".webm", ".mp3", ".wav", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
 VIDEO_SUFFIXES = {".mp4", ".mov", ".webm"}
@@ -183,6 +190,7 @@ def public_files():
 def check_public_text(names):
     problems = []
     marks = CONFIG["forbidden_marks"]["phrases"]
+    marks_any_case = CONFIG["forbidden_marks"].get("phrases_any_case", [])
     patterns = [re.compile(p, re.I) for p in CONFIG["forbidden_patterns"]["patterns"]]
     for p in public_files():
         text = p.read_text()
@@ -196,6 +204,9 @@ def check_public_text(names):
         for mark in marks:
             if any(re.search(r"(?<!\w)" + re.escape(mark) + r"(?!\w)", v) for v in versions):
                 problems.append(f"{rel}: the mark '{mark}' says this is not meant to be public")
+        for mark in marks_any_case:
+            if any(re.search(r"(?<!\w)" + re.escape(mark) + r"(?!\w)", v, re.I) for v in versions):
+                problems.append(f"{rel}: the mark '{mark}' says this is not meant to be public")
         for pat in patterns:
             if any(pat.search(v) for v in versions):
                 problems.append(f"{rel}: a local folder path or a secret matches the pattern {pat.pattern}")
@@ -208,13 +219,43 @@ def check_public_text(names):
     return problems
 
 
+def tool_files():
+    """Files in tools/ and .github/, scanned for local paths and secrets only."""
+    for top in ("tools", ".github"):
+        base = ROOT / top
+        for p in sorted(base.rglob("*")) if base.exists() else []:
+            if (p.is_file() and p.suffix in TOOL_SUFFIXES and p.name != "check-config.json"
+                    and "__pycache__" not in p.parts and p.name != "forbidden-names.local.txt"):
+                yield p
+
+
+def check_tool_files():
+    problems = []
+    patterns = [re.compile(p, re.I) for p in CONFIG["forbidden_patterns"]["patterns"]]
+    for p in tool_files():
+        text = p.read_text()
+        for pat in patterns:
+            if pat.search(text):
+                problems.append(f"{p.relative_to(ROOT)}: a local folder path or a secret matches the pattern {pat.pattern}")
+    return problems
+
+
+def names_required():
+    if "--require-names" in sys.argv[1:]:
+        return True
+    return os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main"
+
+
 def main():
     names = forbidden_names()
-    if not names:
-        msg = "names check skipped: set MEDIA_FORBIDDEN_NAMES or create tools/forbidden-names.local.txt"
-        print(f"::warning::{msg}" if os.environ.get("CI") else f"note: {msg}")
     known = token_names()
     problems = []
+    if not names:
+        msg = "names check skipped: set MEDIA_FORBIDDEN_NAMES or create tools/forbidden-names.local.txt"
+        if names_required():
+            problems.append("the forbidden-names list is empty, so the names check cannot run; on main it must (set the MEDIA_FORBIDDEN_NAMES secret)")
+        else:
+            print(f"::warning::{msg}" if os.environ.get("CI") else f"note: {msg}")
     pieces = ROOT / "pieces"
     for folder in sorted(pieces.iterdir()) if pieces.exists() else []:
         if folder.is_dir():
@@ -227,6 +268,7 @@ def main():
     for line in notes:
         print(line)
     problems += check_public_text(names)
+    problems += check_tool_files()
     problems = list(dict.fromkeys(problems))
     for p in problems:
         print("FAIL", p)

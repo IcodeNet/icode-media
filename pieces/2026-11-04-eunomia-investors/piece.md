@@ -27,3 +27,10 @@ The full investors cut: the problem (one invented figure is a complaint), exact 
 - **"Coming next" items** are roadmap, not built: they are labelled "Coming next" on screen and in the narration. Keep that wording in every post.
 - **Data:** every customer, account and bank on screen is fictional (for example "Alex Morgan", "Northfield Bank", "Harborview Savings"); the close card says "Fictional customer and data".
 - **Terms to explain in posts:** an *eval* is an automatic test of an AI feature's answers; *Langfuse* is an open-source tool that records each step an AI feature takes (a *trace*); the *FSCS* is the UK scheme that protects savings if a bank fails.
+
+## Owner to confirm before publishing
+
+- [ ] The on-screen quote of the FCA (the Financial Conduct Authority, the UK financial regulator) paper "AI in financial services: good practice and areas for improvement", 19 October 2026: title and date are exact.
+- [ ] This 4 Nov 2026 cut is still the one to publish (see "Filmed on 4 Nov 2026" above).
+- [ ] The "Coming next" items are still planned, and still worded as not built yet.
+- [ ] Replace `[link]` in [post.md](post.md) with the uploaded video's address.

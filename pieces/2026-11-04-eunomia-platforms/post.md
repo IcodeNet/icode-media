@@ -1,14 +1,14 @@
 # Posts: Eunomia: a savings concierge you can stand behind
 
-Drafts for the owner to edit and publish. Replace [link] with the video's address once it is uploaded.
+Drafts for the owner to edit and publish. Each platform's text explains its technical terms the first time they appear, so each can be pasted on its own. Replace [link] with the video's address once it is uploaded.
 
 ## LinkedIn
 
-One invented figure about a customer's own money is a complaint, and a conduct risk.
+One invented figure about a customer's own money is a complaint, and a conduct risk (a breach of the regulator's rules on treating customers fairly).
 
-Eunomia is the savings concierge iCode builds for UK platforms. Customers ask in plain words and get exact figures from their own records, set against your products. Every rate comes from your catalogue with its source and time. Anything outside its remit is politely declined, and nothing is worked out for a customer until your reviewer approves it.
+Eunomia is the savings concierge (an assistant that answers customers' questions about their savings) iCode builds for UK platforms. Customers ask in plain words and get exact figures from their own records, set against your products. Every rate comes from your catalogue with its source and time. Anything outside its remit is politely declined, and nothing is worked out for a customer until your reviewer approves it.
 
-Underneath, a fixed ten-step control loop runs every answer, and evals (automatic tests of the answers) block any release that gets a figure wrong.
+Underneath, a fixed ten-step control loop (the same checked steps, in the same order, for every answer) runs every answer, and evals (automatic tests of the answers) block any release that gets a figure wrong.
 
 Watch: [link]
 
@@ -22,7 +22,17 @@ Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (
 
 Eunomia: a savings concierge you can stand behind
 
-The longest Eunomia cut, for platforms buying it: customers' own figures set against the platform's products, polite declines, consent and reviewer approval before an illustration, the audit trail, the ten-step control loop, the eval release gate, alerts, cost control, and fitting the platform's stack and brand. A shorter 3.4 MB cut of this video already plays on icode.net.
+For savings platforms: how Eunomia answers customers about their own money, and why you can stand behind every answer.
+
+- Exact figures from the customer's own records, set against your products, with the source and time of every rate.
+- Questions outside its remit, and attempts to bend its rules, are politely declined; a customer can ask for a person to review any answer.
+- Consent first: before it sketches how savings could be spread, the customer agrees and your reviewer approves.
+- An audit trail of every answer: what was decided, and which data and instructions it used.
+- Underneath, a fixed ten-step control loop (the same checked steps, in the same order, for every answer).
+- Before any release, an eval release gate (automatic tests of the answers that block a release if any figure is wrong).
+- In live use, a quality alert switches the assistant to its checked offline answers until the alert clears.
+- Costs stay predictable: most questions never reach an AI model, and paid models run only within a daily and monthly limit.
+- It fits your stack and your brand. Client bundles, team alerts and an assurance pack for compliance teams are coming next, not built yet.
 
 Every customer and figure shown is fictional. Contact: byron@icode.net
 

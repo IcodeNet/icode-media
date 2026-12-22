@@ -1,6 +1,6 @@
 # Posts: How a computer picks my next film
 
-Drafts for the owner to edit and publish, written for his own profile. Replace [link] with the video's address once it is uploaded.
+Drafts for the owner to edit and publish, written for his own profile. Each platform's text explains its technical terms the first time they appear, so each can be pasted on its own. Replace [link] with the video's address once it is uploaded.
 
 ## LinkedIn
 
@@ -19,6 +19,8 @@ Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (
 ## YouTube
 
 How a computer picks my next film: the dot product
+
+Every film becomes a list of numbers, and my star ratings add up to a taste vector (an arrow that points towards what I like). The dot product (multiply the matching numbers, then add them up) scores every film I haven't seen. Episode 1 of learning AI by building things you can actually use.
 
 Chapters
 0:00 Intro

@@ -48,4 +48,4 @@ One `##` heading per platform with the post text under it, ready to paste: Linke
 ## Images
 - **Cover:** 1920 × 1080, drawn as SVG with colours written as iCode design-token names in double braces (for example `{{accent}}`), rendered to PNG by `python3 tools/render.py`. The look follows icode.net: dark navy glow, faint grid, line-drawn diagrams, large bold type, readable on a phone.
 - No stock photos and no AI-generated people. Real tools appear as screenshots with synthetic data only.
-- `python3 tools/check.py` checks the header block, the parts each piece names, video sizes, the music credit, SVG colours, and every public text file for look-alike letters, private marks, local paths, secrets and forbidden names.
+- `python3 tools/check.py` checks the header block, the parts each piece names, video sizes, the music credit, SVG colours, and every public text file for look-alike letters, private marks, local paths, secrets and forbidden names; files in `tools/` and `.github/` are checked for local paths and secrets too. In posts, explain every technical term the first time it appears in each platform's text, because each is pasted on its own.

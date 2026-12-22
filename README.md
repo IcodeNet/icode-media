@@ -57,12 +57,13 @@ Eunomia is iCode's governed AI assistant; these cuts show its savings concierge 
 
 | Date | Piece | Status | Where it lives |
 | --- | --- | --- | --- |
-| 1 Dec 2026 | Azure AI Search course: video and article | published on LinkedIn: https://lnkd.in/p/eSq5Q6DH | pipeline in the private iCode HQ repository (`video/course/`) |
-| 7 Dec 2026 | "Confidence in every change: EIP for engineering leaders" (EIP is iCode's Engineering Intelligence Platform, which analyses a codebase): video and article | not yet published, waiting for features to ship | pipeline and YouTube kit in the private iCode HQ repository (`video/eip/`) |
+| 1 Dec 2026 | Azure AI Search course: video and article | published on LinkedIn: https://lnkd.in/p/eSq5Q6DH | kept in iCode's internal workspace |
+| 7 Dec 2026 | "Confidence in every change: EIP for engineering leaders" (EIP is iCode's Engineering Intelligence Platform, which analyses a codebase): video and article | not yet published, waiting for features to ship | kept in iCode's internal workspace |
 
 ## Tools
 
-- `python3 tools/check.py`: the automatic checks (header fields, the parts each piece names, video sizes under 100 MB, music credits, SVG colours, and no look-alike letters, private marks, local paths, secrets or forbidden names in any public text file). Forbidden client and employer names are never written here: they come from the `MEDIA_FORBIDDEN_NAMES` GitHub secret, or from `tools/forbidden-names.local.txt` on your own computer (ignored by git).
+- `python3 tools/check.py`: the automatic checks (header fields, the parts each piece names, video sizes under 100 MB, music credits, SVG colours, and no look-alike letters, private marks, local paths, secrets or forbidden names in any public text file; local paths and secrets in `tools/` and `.github/` too). Forbidden client and employer names are never written here: they come from the `MEDIA_FORBIDDEN_NAMES` GitHub secret, or from `tools/forbidden-names.local.txt` on your own computer (ignored by git).
+- `python3 -m unittest discover -s tools -p 'test_*.py'`: tests that the checks catch what they should. On a push to `main` (or with `--require-names`), an empty forbidden-names list fails the checks, so a green tick on `main` always means the names were checked; pull requests only warn.
 - `python3 tools/render.py`: renders cover and diagram SVGs to PNG with the iCode design tokens (`design/tokens/`). Needs `rsvg-convert` and the Inter font.
 
 ## Licence

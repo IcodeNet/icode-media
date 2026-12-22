@@ -1,14 +1,14 @@
 # Posts: Meet Eunomia (investors teaser)
 
-Drafts for the owner to edit and publish. Replace [link] with the video's address once it is uploaded.
+Drafts for the owner to edit and publish. Each platform's text explains its technical terms the first time they appear, so each can be pasted on its own. Replace [link] with the video's address once it is uploaded.
 
 ## LinkedIn
 
-Meet Eunomia: the savings concierge for UK platforms.
+Meet Eunomia: the savings concierge (an assistant that answers customers' questions about their savings) for UK platforms.
 
-Customers get exact figures from their own records. Behind every answer sits a developer view that shows every check and whether a model was called at all. And before any release, evals (automatic tests of the answers) block any model that gets a figure wrong.
+Customers get exact figures from their own records. Behind every answer sits a developer view (a screen for the team, hidden from customers) that shows every check and whether an AI model was called at all. And before any release, evals (automatic tests of the answers) block any model that gets a figure wrong.
 
-Coming next: the same checked loop for pensions.
+Coming next, not built yet: the same checked approach for pensions.
 
 Watch: [link]
 
@@ -22,7 +22,7 @@ Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (
 
 Meet Eunomia (investors teaser)
 
-A 69-second teaser of the investors cut: chat, the developer view, the control loop, tracing, the eval gate, plug-and-play, and what is coming next (labelled so).
+A 69-second look at Eunomia, iCode's savings assistant for UK platforms: customers get exact figures from their own records; a developer view (a screen for the team) shows every check behind each answer; a fixed ten-step control loop (the same checked steps, in the same order, for every answer) runs every answer and every step is recorded; an eval release gate (automatic tests of the answers that block a release if any figure is wrong); and AI models can be swapped by changing a setting. Pensions are coming next, not built yet.
 
 Every customer and figure shown is fictional. Contact: byron@icode.net
 
