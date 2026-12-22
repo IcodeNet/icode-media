@@ -28,11 +28,11 @@ Every file in tools/ and .github/ (except tools/check-config.json, which holds t
   tools/forbidden-names.local.txt (one per line, ignored by git). Matching ignores capital
   letters and matches whole words only; it also reads the text with inline markup removed and
   joined (HTML and SVG tags in .html, .svg and .md files, and Markdown markers such as ** and `,
-  so <b>Exam</b>ple or **Exam**ple is still found), and looks at file names. Names are never
-  printed: every line the checker prints has them replaced by [redacted], and a line whose
-  text still holds a name once markup is removed is hidden after its file name. When the list
-  is empty the names check is skipped
-  with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
+  so <b>Exam</b>ple or **Exam**ple is still found), and looks at file and folder names. Names
+  are never printed: every line the checker prints has them replaced by [redacted], a line whose
+  text still holds a name once markup is removed is hidden after its file or folder name, and a
+  value is checked in full before it is cut short for printing. When the list is empty the names
+  check is skipped with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
   or with --require-names, where an empty list fails the run: a green tick on main always means
   the names were checked.
 
@@ -97,7 +97,7 @@ def svg_problems(svg, known):
     return problems
 
 
-def check_piece(folder, known):
+def check_piece(folder, known, names=()):
     problems, notes, name = [], [], folder.name
     m = FOLDER.match(name)
     if not m:
@@ -111,13 +111,17 @@ def check_piece(folder, known):
     for f in CONFIG["required_fields"]:
         if not fields.get(f):
             problems.append(f"{name}: header field '{f}' is missing or empty")
-    date = fields.get("date", "")[:10]
+    # Check the whole value for forbidden names before it is cut, so a cut can never print part
+    # of a name (`date: Example Bank` cut to 10 characters would print 'Example Ba').
+    full_date = fields.get("date", "")
+    date = full_date[:10]
+    shown = "[redacted]" if names and name_found(names, [full_date] + joined_versions(full_date, ".md")) else date
     try:
         datetime.date.fromisoformat(date)
         if date != m.group(1):
-            problems.append(f"{name}: date {date} does not match the folder date {m.group(1)}")
+            problems.append(f"{name}: date {shown} does not match the folder date {m.group(1)}")
     except ValueError:
-        problems.append(f"{name}: date '{date}' is not a date like 2026-12-22")
+        problems.append(f"{name}: date '{shown}' is not a date like 2026-12-22")
     status = fields.get("status", "")
     if status and status not in CONFIG["statuses"]:
         problems.append(f"{name}: status '{status}' is not one of {', '.join(CONFIG['statuses'])}")
@@ -293,8 +297,8 @@ def check_names_everywhere(names):
 def redact(line, names):
     """Replace every forbidden name in a line the checker is about to print. If the line still
     holds a name once markup is removed (for example `status: **Exam**ple`), the name cannot be
-    cut out on its own, so everything after the file name is hidden (or the whole line, if the
-    file name itself holds it)."""
+    cut out on its own, so everything after the file or folder name is hidden (or the whole line,
+    if the file or folder name itself holds it)."""
     for name in sorted(names, key=len, reverse=True):
         line = re.sub(r"[\s\-_.]+".join(re.escape(w) for w in re.split(r"[\s\-_.]+", name) if w),
                       "[redacted]", line, flags=re.I)
@@ -348,7 +352,7 @@ def main():
     pieces = ROOT / "pieces"
     for folder in sorted(pieces.iterdir()) if pieces.exists() else []:
         if folder.is_dir():
-            p, notes = check_piece(folder, known)
+            p, notes = check_piece(folder, known, names)
             problems += p
             for line in notes:
                 print(redact(line, names))

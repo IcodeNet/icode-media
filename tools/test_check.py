@@ -105,6 +105,15 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertNotIn("example bank", r.stdout.lower())
 
+    def test_long_name_in_date_field_is_never_printed_even_in_part(self):
+        piece = (self.piece / "piece.md").read_text().replace("date: 2026-01-05", "date: Example Bank Plc")
+        (self.piece / "piece.md").write_text(piece)
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "Example Bank Plc"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("is not a date", r.stdout)
+        out = r.stdout.lower()
+        for fragment in ("example", "bank", "plc", "exampl"):
+            self.assertNotIn(fragment, out)
 
     def test_every_declared_platform_needs_a_heading(self):
         piece = (self.piece / "piece.md").read_text().replace("platforms: [LinkedIn]", "platforms: [LinkedIn, YouTube]")
