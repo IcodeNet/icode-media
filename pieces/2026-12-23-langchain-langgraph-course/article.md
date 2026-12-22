@@ -26,11 +26,11 @@ It teaches two libraries. LangChain gives every model the same interface and bui
 
 ## What you build, lesson by lesson
 
-Lessons 1 to 7 use LangChain. You make a first model call, stream an answer, and get structured output back as a checked Python object. Then a model calls a Python function of yours (a tool), you build a first agent, add guardrails, and answer questions from your own documents. That is RAG, retrieval-augmented generation: find the passages that match a question, then answer from them.
+Lessons 1 to 7 use LangChain. You make a first model call, stream an answer (show it word by word as it is written), and get structured output back as a checked Python object. Then a model calls a Python function of yours (a tool), you build a first agent, add guardrails (rules that check what goes in and out, such as masking personal data), and answer questions from your own documents. That is RAG, retrieval-augmented generation: find the passages that match a question, then answer from them.
 
-Lessons 8 to 12 move to LangGraph. You add memory, a person in the loop (the graph pauses before a risky step and carries on with the person's decision), a supervisor with two specialist agents, and tools from an MCP server. MCP, the Model Context Protocol, is a standard way to plug tools into an agent.
+Lessons 8 to 12 move to LangGraph. You add memory, a person in the loop (the graph pauses before a risky step and carries on with the person's decision), a supervisor (an agent that hands each request to the right helper) with two specialist agents, and tools from an MCP server. MCP, the Model Context Protocol, is a standard way to plug tools into an agent.
 
-Lessons 13 to 15 get it ready for real use: evaluation against a golden set (questions with known good answers), tracing with personal data hidden, and running the agent as a service on your laptop.
+Lessons 13 to 15 get it ready for real use: evaluation against a golden set (questions with known good answers), tracing (a record of every step the agent took) with personal data hidden, and running the agent as a service (a small web program that answers requests) on your laptop.
 
 Each lesson sits beside your own copy of the code. You read on the left and write on the right.
 
@@ -56,7 +56,7 @@ Every hands-on step starts with tests that fail. The tests use fake models that 
 
 [IMAGE 5: A step's tests passing in Icode Workshop: the Test results panel says Tests passing.]
 
-The course runs in Icode Workshop, our course engine: reset your code to the starter with a backup kept, or compare it with the solution side by side.
+The course runs in Icode Workshop, our course engine: reset your code to the starter (the unfinished code each step begins with) with a backup kept, or compare it with the solution side by side.
 
 ## Start the course
 

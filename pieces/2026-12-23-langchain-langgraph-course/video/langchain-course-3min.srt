@@ -15,193 +15,193 @@ in sixteen lessons.
 It is our LangChain and LangGraph course, and it runs in Icode Workshop.
 
 5
-00:00:14,417 --> 00:00:16,932
+00:00:14,654 --> 00:00:17,169
 The course home lists every lesson in order,
 
 6
-00:00:16,972 --> 00:00:19,831
+00:00:17,209 --> 00:00:20,068
 with a circle that fills in as you finish each one.
 
 7
-00:00:19,871 --> 00:00:23,614
+00:00:20,108 --> 00:00:23,851
 Every lesson has a concept, check questions, working code, and tests.
 
 8
-00:00:24,417 --> 00:00:27,270
+00:00:24,641 --> 00:00:27,495
 Each lesson sits beside your own copy of the code.
 
 9
-00:00:27,310 --> 00:00:30,163
+00:00:27,535 --> 00:00:30,388
 Read on the left, with diagrams that work offline.
 
 10
-00:00:30,203 --> 00:00:34,553
+00:00:30,428 --> 00:00:34,777
 Write on the right, in your own copy of the starter, saved in the course folder.
 
 11
-00:00:35,350 --> 00:00:37,462
+00:00:35,584 --> 00:00:37,695
 Lessons one to seven use LangChain,
 
 12
-00:00:37,502 --> 00:00:40,464
+00:00:37,735 --> 00:00:40,698
 a library that gives every model the same interface.
 
 13
-00:00:40,504 --> 00:00:43,166
+00:00:40,738 --> 00:00:43,399
 You make a first model call, stream an answer,
 
 14
-00:00:43,206 --> 00:00:46,468
+00:00:43,439 --> 00:00:46,702
 and get structured output back as a checked Python object.
 
 15
-00:00:46,508 --> 00:00:50,771
+00:00:46,742 --> 00:00:51,005
 Then a model calls your own function, you build a first agent, add guardrails,
 
 16
-00:00:50,811 --> 00:00:53,423
+00:00:51,045 --> 00:00:53,657
 and answer questions from your own documents.
 
 17
-00:00:53,463 --> 00:00:56,025
+00:00:53,697 --> 00:00:56,259
 That is RAG: retrieval-augmented generation.
 
 18
-00:00:56,983 --> 00:00:59,672
+00:00:57,049 --> 00:00:59,738
 Lessons eight to twelve move to LangGraph,
 
 19
-00:00:59,712 --> 00:01:04,148
+00:00:59,778 --> 00:01:04,213
 which runs an agent as a graph that can pause, save its state, and resume.
 
 20
-00:01:04,188 --> 00:01:08,842
+00:01:04,253 --> 00:01:08,907
 You add memory, a person in the loop, a supervisor with two specialist agents,
 
 21
-00:01:08,882 --> 00:01:10,861
+00:01:08,947 --> 00:01:10,927
 and tools from an MCP server.
 
 22
-00:01:10,901 --> 00:01:15,610
+00:01:10,967 --> 00:01:15,675
 MCP, the Model Context Protocol, is a standard way to plug tools into an agent.
 
 23
-00:01:16,550 --> 00:01:19,745
+00:01:16,465 --> 00:01:19,660
 Lessons thirteen to fifteen get it ready for real use:
 
 24
-00:01:19,785 --> 00:01:23,136
+00:01:19,700 --> 00:01:23,051
 testing and evaluation against a golden set of questions,
 
 25
-00:01:23,176 --> 00:01:27,987
+00:01:23,091 --> 00:01:27,903
 tracing with personal data hidden, and running the agent as a service on your laptop.
 
 26
-00:01:28,783 --> 00:01:30,074
+00:01:29,053 --> 00:01:30,343
 It is free to run.
 
 27
-00:01:30,114 --> 00:01:33,861
+00:01:30,383 --> 00:01:34,131
 The lessons use a free model on your own computer, through Ollama.
 
 28
-00:01:33,901 --> 00:01:37,137
+00:01:34,171 --> 00:01:37,406
 There is no account, no API key, and no charge per call.
 
 29
-00:01:37,177 --> 00:01:40,413
+00:01:37,446 --> 00:01:40,682
 A paid provider is optional, and never needed to finish.
 
 30
-00:01:41,550 --> 00:01:44,037
+00:01:41,595 --> 00:01:44,082
 Check questions come before the explanation.
 
 31
-00:01:44,077 --> 00:01:46,758
+00:01:44,122 --> 00:01:46,803
 Pick an answer first, then read why it is right.
 
 32
-00:01:48,417 --> 00:01:52,024
+00:01:48,241 --> 00:01:51,847
 Lesson sixteen is the capstone: one support agent for a shop.
 
 33
-00:01:52,064 --> 00:01:56,199
+00:01:51,887 --> 00:01:56,023
 It answers policy questions from documents, looks up orders with tools,
 
 34
-00:01:56,239 --> 00:02:00,110
+00:01:56,063 --> 00:01:59,934
 remembers customers, and stops for a person before a large refund.
 
 35
-00:02:01,050 --> 00:02:02,716
+00:02:00,724 --> 00:02:02,390
 The tests prove the rules.
 
 36
-00:02:02,756 --> 00:02:05,826
+00:02:02,430 --> 00:02:05,500
 A full refund of fifty pounds or less is paid at once.
 
 37
-00:02:05,866 --> 00:02:09,389
+00:02:05,540 --> 00:02:09,063
 One penny over, and the agent waits for a person to approve it,
 
 38
-00:02:09,429 --> 00:02:11,195
+00:02:09,103 --> 00:02:10,869
 and pays nothing until then.
 
 39
-00:02:11,235 --> 00:02:13,703
+00:02:10,909 --> 00:02:13,377
 A part refund always waits, however small.
 
 40
-00:02:17,054 --> 00:02:19,772
+00:02:17,173 --> 00:02:19,890
 Every hands-on step starts with tests that fail.
 
 41
-00:02:19,812 --> 00:02:24,253
+00:02:19,930 --> 00:02:24,372
 They use fake models that return answers written in advance, so they need no model,
 
 42
-00:02:24,293 --> 00:02:25,385
+00:02:24,412 --> 00:02:25,504
 and no network.
 
 43
-00:02:25,425 --> 00:02:28,833
+00:02:25,544 --> 00:02:28,951
 Write the code, run the tests again, and the step turns green.
 
 44
-00:02:36,161 --> 00:02:38,208
+00:02:36,866 --> 00:02:38,913
 Icode Workshop helps along the way.
 
 45
-00:02:38,248 --> 00:02:41,169
+00:02:38,953 --> 00:02:41,873
 Reset your code to the starter, and a backup is kept.
 
 46
-00:02:41,209 --> 00:02:44,711
+00:02:41,913 --> 00:02:45,416
 Compare your code with the starter or the solution, side by side,
 
 47
-00:02:44,751 --> 00:02:46,361
+00:02:45,456 --> 00:02:47,066
 with a link you can share.
 
 48
-00:02:51,195 --> 00:02:53,369
+00:02:52,809 --> 00:02:54,983
 The course is free, and public on GitHub.
 
 49
-00:02:53,409 --> 00:02:54,408
+00:02:55,023 --> 00:02:56,022
 Start it today.
 
 50
-00:02:54,448 --> 00:02:55,538
+00:02:56,062 --> 00:02:57,152
 Liked the course?
 
 51
-00:02:55,578 --> 00:02:57,616
+00:02:57,192 --> 00:02:59,230
 We run it as a workshop for your team.
 
 52
-00:02:57,656 --> 00:02:59,197
+00:02:59,270 --> 00:03:00,812
 Find out more at icode.net.

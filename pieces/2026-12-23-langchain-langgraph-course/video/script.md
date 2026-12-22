@@ -4,7 +4,7 @@ Narration voice: Kokoro `bf_emma` (British English, AI-generated). Two cuts from
 
 The shop, its customers and its orders in the capstone are fictional, made up for the course.
 
-## The 90-second cut (1:28)
+## The 90-second cut (1:29)
 
 ### Who it is for (0:00)
 
@@ -22,7 +22,7 @@ Each lesson sits beside your own copy of the code. Read on the left, answer the 
 
 It runs free, on a local model on your own computer, through Ollama. No account, no API key, and no charge per call.
 
-### The capstone (0:43)
+### The capstone (0:44)
 
 The capstone is one support agent for a shop: it answers from documents, looks up orders, and remembers customers. Its tests prove the rules: a refund over fifty pounds waits for a person to approve it.
 
@@ -34,11 +34,11 @@ Every step starts with tests that fail. They use fake models, so they need no ne
 
 Icode Workshop helps along the way: reset to the starter, with a backup kept, and compare your code with the solution, side by side.
 
-### Liked the course? (1:17)
+### Liked the course? (1:18)
 
 It is free, and public on GitHub. Liked the course? We run it as a workshop for your team. Find out more at icode.net.
 
-## The 3-minute cut (3:02)
+## The 3-minute cut (3:03)
 
 ### Who it is for (0:00)
 
@@ -72,7 +72,7 @@ It is free to run. The lessons use a free model on your own computer, through Ol
 
 Check questions come before the explanation. Pick an answer first, then read why it is right.
 
-### The capstone (1:48)
+### The capstone (1:47)
 
 Lesson sixteen is the capstone: one support agent for a shop. It answers policy questions from documents, looks up orders with tools, remembers customers, and stops for a person before a large refund.
 
@@ -84,14 +84,13 @@ The tests prove the rules. A full refund of fifty pounds or less is paid at once
 
 Every hands-on step starts with tests that fail. They use fake models that return answers written in advance, so they need no model, and no network. Write the code, run the tests again, and the step turns green.
 
-### How Icode Workshop helps (2:35)
+### How Icode Workshop helps (2:36)
 
 Icode Workshop helps along the way. Reset your code to the starter, and a backup is kept. Compare your code with the starter or the solution, side by side, with a link you can share.
 
-### Liked the course? (2:50)
+### Liked the course? (2:52)
 
 The course is free, and public on GitHub. Start it today. Liked the course? We run it as a workshop for your team. Find out more at icode.net.
-
 ## Close card
 
 Free, public on GitHub. Liked the course? We run it as a workshop for your team. github.com/IcodeNet/langchain-langgraph-course · icode.net · byron@icode.net. Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 · AI-generated voice · Fictional shop, customers and orders.

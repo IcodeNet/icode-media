@@ -50,7 +50,7 @@ Rules for agents: [AGENTS.md](AGENTS.md).
 | 23 Nov 2026 | [How a computer picks my next film: the dot product](pieces/2026-11-23-dot-product/piece.md) | Learners | 1:36, 9.2 MB | draft |
 | 23 Nov 2026 | [Why bigger isn't better: cosine similarity](pieces/2026-11-23-cosine-similarity/piece.md) | Learners | 1:07, 5.0 MB | draft |
 | 24 Nov 2026 | [Why train your own LLM? Homer AI overview](pieces/2026-11-24-homer-ai-overview/piece.md) | AI leaders, developers | 1:42, 11.1 MB | draft |
-| 23 Dec 2026 | [Build your first AI agent in Python, free: the LangChain and LangGraph course](pieces/2026-12-23-langchain-langgraph-course/piece.md) (video, article, cover, posts) | Python developers new to agents | 1:28, 13.9 MB and 3:02, 21.4 MB | draft |
+| 23 Dec 2026 | [Build your first AI agent in Python, free: the LangChain and LangGraph course](pieces/2026-12-23-langchain-langgraph-course/piece.md) (video, article, cover, posts) | Python developers new to agents | 1:29, 13.6 MB and 3:03, 20.9 MB | draft |
 
 Eunomia is iCode's governed AI assistant; these cuts show its savings concierge with fictional customers and data. Homer AI is a free course that builds a small language model from scratch. The LangChain and LangGraph piece is the first made for this repository: a 90-second and a 3-minute cut, and a LinkedIn article, about iCode's free course for building AI agents in Python. The dot product and cosine similarity videos are episodes 1 and 2 of a "Learning AI" series.
 
