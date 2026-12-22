@@ -23,7 +23,7 @@ Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (
 
 Never built an AI agent, a program that lets a language model decide what to do next? Our free Python course goes from a first model call to a support agent that waits for a person before a refund over £50. A free model on your own computer, real tests. [link to the course]
 
-If the video is attached, put the music credit and the AI-voice line in the video's media description (alt text) or in a first reply, as there is no room for them in 280 characters: Music: "Inspired" by Kevin MacLeod (incompetech.com), CC BY 4.0. Narration: AI-generated voice.
+If the video is attached, put the music credit and the AI-voice line in the video's media description (alt text) or in a first reply, as there is no room for them in 280 characters: Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Narration: AI-generated voice.
 
 ## YouTube
 
@@ -38,16 +38,15 @@ Chapters
 0:00 Who it is for
 0:14 Sixteen lessons
 0:24 A lesson beside your code
-0:35 LangChain: models, tools and a first agent
-0:56 LangGraph: graphs that pause and resume
-1:16 Testing, tracing and serving
-1:28 Free, on a local model
-1:41 Check questions
-1:47 The capstone
-2:00 A refund waits for a person
-2:16 Real tests that pass
-2:36 How Icode Workshop helps
-2:52 Liked the course?
+0:36 LangChain: models, tools and a first agent
+0:59 LangGraph: graphs that pause and resume
+1:19 Testing, tracing and serving
+1:35 Free to run, and check questions
+1:54 The capstone
+2:07 A refund waits for a person
+2:21 Real tests that pass
+2:38 How Icode Workshop helps
+2:51 Liked the course?
 
 Liked the course? We run it as a two-day training workshop for your team, and we offer a fixed-price AI Engineering Assurance Audit of an AI system you already run. https://icode.net/training and https://icode.net/ai-assurance, or write to byron@icode.net.
 

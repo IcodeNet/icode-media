@@ -1,13 +1,12 @@
 0:00 Who it is for
 0:14 Sixteen lessons
 0:24 A lesson beside your code
-0:35 LangChain: models, tools and a first agent
-0:56 LangGraph: graphs that pause and resume
-1:16 Testing, tracing and serving
-1:28 Free, on a local model
-1:41 Check questions
-1:47 The capstone
-2:00 A refund waits for a person
-2:16 Real tests that pass
-2:36 How Icode Workshop helps
-2:52 Liked the course?
+0:36 LangChain: models, tools and a first agent
+0:59 LangGraph: graphs that pause and resume
+1:19 Testing, tracing and serving
+1:35 Free to run, and check questions
+1:54 The capstone
+2:07 A refund waits for a person
+2:21 Real tests that pass
+2:38 How Icode Workshop helps
+2:51 Liked the course?
