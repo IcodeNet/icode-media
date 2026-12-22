@@ -10,7 +10,7 @@ Eunomia is iCode's savings concierge (an assistant that answers customers' quest
 
 Most questions never reach a model at all, which keeps costs low. Pensions and an assurance pack for compliance teams are coming next, not built yet.
 
-Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
+Every customer, account, bank and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
 
 Watch: [link]
 
@@ -36,6 +36,6 @@ For investors: the problem Eunomia solves, how it works, and where it goes next.
 - Plug and play: switch AI models, or restyle the whole interface, by changing settings rather than code.
 - The same approach fits other areas where answers rest on a customer's own records. Pensions, client bundles, team alerts and an assurance pack are coming next, not built yet.
 
-Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026. Contact: byron@icode.net
+Every customer, account, bank and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026. Contact: byron@icode.net
 
 Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Narration: AI-generated voice (Kokoro-82M, voice bf_emma).

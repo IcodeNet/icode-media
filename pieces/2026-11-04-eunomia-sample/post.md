@@ -22,6 +22,6 @@ Eunomia sample: chat, observability, tracing
 
 A silent 70-second look at Eunomia: a customer asks about their savings; the observability pane (a side panel for the team that shows what happens inside each answer) shows every step as it runs; and Langfuse (an open-source tool that records each step an AI feature takes, called a trace) shows each step and the whole conversation in one place. Made to play with the sound off.
 
-Every customer, account and balance shown is fictional. Contact: byron@icode.net
+Every customer, account, bank and balance shown is fictional. Contact: byron@icode.net
 
-No narration and no music. Fictional customer and data.
+No narration and no music.
