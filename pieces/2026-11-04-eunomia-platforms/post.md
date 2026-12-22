@@ -10,6 +10,8 @@ Eunomia is the savings concierge (an assistant that answers customers' questions
 
 Underneath, a fixed ten-step control loop (the same checked steps, in the same order, for every answer) runs every answer, and evals (automatic tests of the answers) block any release that gets a figure wrong.
 
+Every customer, account, balance and rate shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
+
 Watch: [link]
 
 Questions or a demo: byron@icode.net

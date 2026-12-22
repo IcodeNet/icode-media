@@ -174,17 +174,43 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("notes.html: a name from the forbidden list appears", r.stdout)
 
+    def test_name_split_by_inline_html_in_markdown_is_found(self):
+        self.add_to_post("We worked with <b>Exam</b>pleCo last year.")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("post.md: a name from the forbidden list appears", r.stdout)
+
+    def test_block_html_in_markdown_does_not_join(self):
+        self.add_to_post("Example<br>Co and <p>Example</p><p>Co</p>")
+        self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
+
+    def test_names_split_by_markup_are_redacted_from_printed_lines(self):
+        for value in ("**Exam**pleCo", "<b>Exam</b>pleCo", "`Exam`ple<i>Co</i>"):
+            with self.subTest(value=value):
+                piece = PIECE.replace("status: draft", f"status: {value}")
+                (self.piece / "piece.md").write_text(piece)
+                r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+                self.assertEqual(r.returncode, 1)
+                out = r.stdout + r.stderr
+                self.assertNotIn(value, out)
+                self.assertNotIn("exam", out.lower())
+                self.assertNotIn("pleco", out.lower())
+                self.assertIn("2026-01-05-test: [redacted] (this line held a forbidden name split by markup", r.stdout)
+
     def test_markdown_lines_do_not_join(self):
         self.add_to_post("Example\nCo\n\nExample\n\nCo")
         self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
 
     def test_html_and_svg_in_tools_are_scanned(self):
         (self.tmp / "tools" / "preview.html").write_text("<p>Made for ExampleCo</p>")
+        (self.tmp / "tools" / "badge.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><text><tspan>Example</tspan><tspan>Co</tspan></text></svg>')
         (self.tmp / "tools" / "sub").mkdir()
         (self.tmp / "tools" / "sub" / "check-config.json").write_text('{"note": "ExampleCo"}')
         r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
         self.assertEqual(r.returncode, 1)
         self.assertIn("tools/preview.html", r.stdout)
+        self.assertIn("tools/badge.svg", r.stdout)
         self.assertIn("tools/sub/check-config.json", r.stdout)
 
     def test_redaction_covers_spaces_hyphens_and_dots(self):

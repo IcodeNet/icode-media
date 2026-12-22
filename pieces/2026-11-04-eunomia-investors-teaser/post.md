@@ -10,6 +10,8 @@ Customers get exact figures from their own records. Behind every answer sits a d
 
 Coming next, not built yet: the same checked approach for pensions.
 
+Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
+
 Watch: [link]
 
 Questions or a demo: byron@icode.net

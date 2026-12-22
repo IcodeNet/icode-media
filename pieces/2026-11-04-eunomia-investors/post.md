@@ -10,6 +10,8 @@ Eunomia is iCode's savings concierge (an assistant that answers customers' quest
 
 Most questions never reach a model at all, which keeps costs low. Pensions and an assurance pack for compliance teams are coming next, not built yet.
 
+Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
+
 Watch: [link]
 
 Questions or a demo: byron@icode.net
