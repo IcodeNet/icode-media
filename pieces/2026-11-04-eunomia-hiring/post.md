@@ -10,6 +10,8 @@ This is how Eunomia, iCode's savings concierge (an assistant that answers custom
 
 Every new failure becomes an eval before it is fixed.
 
+Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026.
+
 Watch: [link]
 
 Questions or a demo: byron@icode.net

@@ -26,9 +26,12 @@ Every file in tools/ and .github/ (except tools/check-config.json, which holds t
 - no client or employer name. This repository is public, so the names are never written in it:
   they come from the MEDIA_FORBIDDEN_NAMES secret (comma-separated) or from
   tools/forbidden-names.local.txt (one per line, ignored by git). Matching ignores capital
-  letters and matches whole words only; it also reads the text with markup removed and
-  joined (so <b>Exam</b>ple or **Exam**ple is still found), and looks at file names. Names
-  are never printed: every line the checker prints has them replaced by [redacted]. When the list is empty the names check is skipped
+  letters and matches whole words only; it also reads the text with inline markup removed and
+  joined (HTML and SVG tags in .html, .svg and .md files, and Markdown markers such as ** and `,
+  so <b>Exam</b>ple or **Exam**ple is still found), and looks at file names. Names are never
+  printed: every line the checker prints has them replaced by [redacted], and a line whose
+  text still holds a name once markup is removed is hidden after its file name. When the list
+  is empty the names check is skipped
   with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
   or with --require-names, where an empty list fails the run: a green tick on main always means
   the names were checked.
@@ -243,13 +246,16 @@ def _tag_gap(m):
 
 def joined_versions(text, suffix):
     """The visible text with inline markup removed and NOT replaced by a space, so a name split
-    across inline elements (<b>Exam</b>ple, **Exam**ple, `Exam`ple) is still found. Block
+    across inline elements (<b>Exam</b>ple, **Exam**ple, `Exam`ple) is still found. Tags are
+    handled the same way in .html, .svg and .md files (Markdown may hold inline HTML). Block
     boundaries (paragraphs, line breaks, list items, cells, positioned SVG text) stay spaces."""
     out = []
     if suffix in (".svg", ".html"):
         out.append(html.unescape(TAG.sub(_tag_gap, text)))
-    # Markdown: inline markers go; line breaks stay as spaces (collapsed below).
-    out.append(html.unescape(re.sub(r"[*_`~]", "", text)))
+    # Markdown: inline HTML tags are handled as above, then inline markers go; line breaks stay
+    # as spaces (collapsed below).
+    base = TAG.sub(_tag_gap, text) if suffix == ".md" else text
+    out.append(html.unescape(re.sub(r"[*_`~]", "", base)))
     return [re.sub(r"\s+", " ", v) for v in out]
 
 
@@ -285,10 +291,18 @@ def check_names_everywhere(names):
 
 
 def redact(line, names):
-    """Replace every forbidden name in a line the checker is about to print."""
+    """Replace every forbidden name in a line the checker is about to print. If the line still
+    holds a name once markup is removed (for example `status: **Exam**ple`), the name cannot be
+    cut out on its own, so everything after the file name is hidden (or the whole line, if the
+    file name itself holds it)."""
     for name in sorted(names, key=len, reverse=True):
         line = re.sub(r"[\s\-_.]+".join(re.escape(w) for w in re.split(r"[\s\-_.]+", name) if w),
                       "[redacted]", line, flags=re.I)
+    if names and name_found(names, joined_versions(line, ".md")):
+        prefix = line.partition(": ")[0]
+        if prefix != line and not name_found(names, [prefix] + joined_versions(prefix, ".md")):
+            return f"{prefix}: [redacted] (this line held a forbidden name split by markup, so it is hidden)"
+        return "[redacted] (this line held a forbidden name split by markup, so it is hidden)"
     return line
 
 
