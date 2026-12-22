@@ -1,0 +1,215 @@
+1
+00:00:00,600 --> 00:00:03,662
+Do you write Python, but have never built an AI agent?
+
+2
+00:00:03,702 --> 00:00:08,114
+This free course takes you from your first model call to a working support agent,
+
+3
+00:00:08,154 --> 00:00:09,465
+in sixteen lessons.
+
+4
+00:00:09,505 --> 00:00:13,467
+It is our LangChain and LangGraph course, and it runs in Icode Workshop.
+
+5
+00:00:14,417 --> 00:00:16,932
+The course home lists every lesson in order,
+
+6
+00:00:16,972 --> 00:00:19,831
+with a circle that fills in as you finish each one.
+
+7
+00:00:19,871 --> 00:00:23,614
+Every lesson has a concept, check questions, working code, and tests.
+
+8
+00:00:24,417 --> 00:00:27,273
+Each lesson sits beside your own copy of the code.
+
+9
+00:00:27,313 --> 00:00:30,169
+Read on the left, with diagrams that work offline.
+
+10
+00:00:30,209 --> 00:00:33,165
+Write on the right, in your own copy of the starter:
+
+11
+00:00:33,205 --> 00:00:35,662
+the unfinished code each step begins with.
+
+12
+00:00:36,483 --> 00:00:38,564
+Lessons one to seven use LangChain,
+
+13
+00:00:38,604 --> 00:00:41,522
+a library that gives every model the same interface.
+
+14
+00:00:41,562 --> 00:00:44,185
+You make a first model call, stream an answer,
+
+15
+00:00:44,225 --> 00:00:47,439
+and get structured output back as a checked Python object.
+
+16
+00:00:47,479 --> 00:00:51,679
+Then a model calls your own function, you build a first agent, add guardrails,
+
+17
+00:00:51,719 --> 00:00:56,215
+rules that check what goes in and out, and answer questions from your own documents.
+
+18
+00:00:56,255 --> 00:00:58,779
+That is RAG: retrieval-augmented generation.
+
+19
+00:00:59,917 --> 00:01:02,606
+Lessons eight to twelve move to LangGraph,
+
+20
+00:01:02,646 --> 00:01:07,081
+which runs an agent as a graph that can pause, save its state, and resume.
+
+21
+00:01:07,121 --> 00:01:11,775
+You add memory, a person in the loop, a supervisor with two specialist agents,
+
+22
+00:01:11,815 --> 00:01:13,795
+and tools from an MCP server.
+
+23
+00:01:13,835 --> 00:01:18,543
+MCP, the Model Context Protocol, is a standard way to plug tools into an agent.
+
+24
+00:01:19,550 --> 00:01:22,766
+Lessons thirteen to fifteen get it ready for real use:
+
+25
+00:01:22,806 --> 00:01:25,498
+testing and evaluation against a golden set,
+
+26
+00:01:25,538 --> 00:01:30,277
+questions with known good answers; tracing, a record of every step the agent takes,
+
+27
+00:01:30,317 --> 00:01:34,742
+with personal data hidden; and running the agent as a service on your laptop.
+
+28
+00:01:35,683 --> 00:01:36,974
+It is free to run.
+
+29
+00:01:37,014 --> 00:01:40,761
+The lessons use a free model on your own computer, through Ollama.
+
+30
+00:01:40,801 --> 00:01:44,037
+There is no account, no API key, and no charge per call.
+
+31
+00:01:44,077 --> 00:01:47,313
+A paid provider is optional, and never needed to finish.
+
+32
+00:01:48,117 --> 00:01:50,603
+Check questions come before the explanation.
+
+33
+00:01:50,643 --> 00:01:53,325
+Pick an answer first, then read why it is right.
+
+34
+00:01:55,083 --> 00:01:58,690
+Lesson sixteen is the capstone: one support agent for a shop.
+
+35
+00:01:58,730 --> 00:02:02,866
+It answers policy questions from documents, looks up orders with tools,
+
+36
+00:02:02,906 --> 00:02:06,777
+remembers customers, and stops for a person before a large refund.
+
+37
+00:02:07,583 --> 00:02:09,249
+The tests prove the rules.
+
+38
+00:02:09,289 --> 00:02:12,360
+A full refund of fifty pounds or less is paid at once.
+
+39
+00:02:12,400 --> 00:02:15,922
+One penny over, and the agent waits for a person to approve it,
+
+40
+00:02:15,962 --> 00:02:17,728
+and pays nothing until then.
+
+41
+00:02:17,768 --> 00:02:20,237
+A part refund always waits, however small.
+
+42
+00:02:22,117 --> 00:02:24,834
+Every hands-on step starts with tests that fail.
+
+43
+00:02:24,874 --> 00:02:29,316
+They use fake models that return answers written in advance, so they need no model,
+
+44
+00:02:29,356 --> 00:02:30,448
+and no network.
+
+45
+00:02:30,488 --> 00:02:33,895
+Write the code, run the tests again, and the step turns green.
+
+46
+00:02:38,483 --> 00:02:40,530
+Icode Workshop helps along the way.
+
+47
+00:02:40,570 --> 00:02:43,491
+Reset your code to the starter, and a backup is kept.
+
+48
+00:02:43,531 --> 00:02:47,033
+Compare your code with the starter or the solution, side by side,
+
+49
+00:02:47,073 --> 00:02:48,683
+with a link you can share.
+
+50
+00:02:51,250 --> 00:02:53,424
+The course is free, and public on GitHub.
+
+51
+00:02:53,464 --> 00:02:54,463
+Start it today.
+
+52
+00:02:54,503 --> 00:02:55,593
+Liked the course?
+
+53
+00:02:55,633 --> 00:02:57,671
+We run it as a workshop for your team.
+
+54
+00:02:57,711 --> 00:02:59,253
+Find out more at icode.net.

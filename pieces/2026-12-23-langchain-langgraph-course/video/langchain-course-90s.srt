@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:03,700
+Do you write Python, but have never built an AI agent?
+
+2
+00:00:03,740 --> 00:00:09,219
+Our free LangChain and LangGraph course takes you from a first model call to a working support agent,
+
+3
+00:00:09,259 --> 00:00:10,587
+in sixteen lessons.
+
+4
+00:00:11,527 --> 00:00:16,497
+You build it lesson by lesson: a model that calls your own functions, a first agent,
+
+5
+00:00:16,537 --> 00:00:21,561
+answers from your own documents, memory that lasts, a graph that pauses for a person,
+
+6
+00:00:21,601 --> 00:00:25,972
+and tools from an MCP server, a standard way to plug tools into an agent.
+
+7
+00:00:26,955 --> 00:00:29,680
+Each lesson sits beside your own copy of the code.
+
+8
+00:00:29,720 --> 00:00:33,827
+Read on the left, answer the check questions, and write your code on the right.
+
+9
+00:00:35,149 --> 00:00:39,242
+It runs free, on a local model on your own computer, through Ollama.
+
+10
+00:00:39,282 --> 00:00:42,234
+No account, no API key, and no charge per call.
+
+11
+00:00:43,723 --> 00:00:47,739
+The capstone is one support agent for a shop: it answers from documents,
+
+12
+00:00:47,779 --> 00:00:50,224
+looks up orders, and remembers customers.
+
+13
+00:00:50,264 --> 00:00:51,947
+Its tests prove the rules:
+
+14
+00:00:51,987 --> 00:00:55,395
+a refund over fifty pounds waits for a person to approve it.
+
+15
+00:00:56,574 --> 00:00:58,733
+Every step starts with tests that fail.
+
+16
+00:00:58,773 --> 00:01:01,258
+They use fake models, so they need no network.
+
+17
+00:01:01,298 --> 00:01:04,065
+Write the code, run them again, and watch them pass.
+
+18
+00:01:06,846 --> 00:01:10,646
+Icode Workshop helps along the way: reset your code to the starter,
+
+19
+00:01:10,686 --> 00:01:13,666
+the code the step began with, and a backup is kept.
+
+20
+00:01:13,706 --> 00:01:16,790
+Or compare your code with the solution, side by side.
+
+21
+00:01:18,011 --> 00:01:19,964
+It is free, and public on GitHub.
+
+22
+00:01:20,004 --> 00:01:21,180
+Liked the course?
+
+23
+00:01:21,220 --> 00:01:23,416
+We run it as a workshop for your team.
+
+24
+00:01:23,456 --> 00:01:25,118
+Find out more at icode.net.
