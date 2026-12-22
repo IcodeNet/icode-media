@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<!-- Colours are iCode design-token names in double braces, filled in from design/tokens/dark.json by tools/render.py. -->
+<!-- The diagram on the right is the capstone's support graph: remember, agent, tools, and a refund node that waits for a person. -->
+<defs>
+<radialGradient id="bg" cx="30%" cy="20%" r="75%"><stop offset="0" stop-color="{{page-bg-start}}"/><stop offset="0.6" stop-color="{{page-bg-end}}"/><stop offset="1" stop-color="{{page-bg-end}}"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{{page-bg-start}}" stop-opacity="0.7"/><stop offset="1" stop-color="{{page-bg-start}}" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="{{ink}}" stroke-opacity="0.04"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{{focus}}"/></marker>
+<marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{{accent}}"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<circle cx="1460" cy="540" r="460" fill="url(#glow)"/>
+
+<!-- Title block -->
+<text x="120" y="250" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="2" fill="{{accent}}">iCode · Free course</text>
+<text font-family="Inter, Helvetica, Arial, sans-serif" font-size="104" font-weight="900" fill="{{ink}}">
+<tspan x="114" y="390">Build your first</tspan>
+<tspan x="114" y="510">AI agent in Python</tspan>
+</text>
+<text font-family="Inter, Helvetica, Arial, sans-serif" font-size="42" font-weight="600" fill="{{soft}}">
+<tspan x="120" y="610">LangChain and LangGraph · 16 lessons</tspan>
+<tspan x="120" y="668">A free local model · real tests that pass</tspan>
+</text>
+<rect x="120" y="736" width="470" height="84" rx="16" fill="{{accent}}"/>
+<text x="355" y="792" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="{{on-accent}}">Free, public on GitHub</text>
+<text x="120" y="950" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="{{muted}}">icode.net</text>
+
+<!-- The support graph -->
+<g font-family="Inter, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">
+<rect x="1290" y="150" width="260" height="88" rx="44" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="2.5"/>
+<text x="1420" y="206" font-size="34" fill="{{ink}}">question</text>
+<line x1="1420" y1="238" x2="1420" y2="302" stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1290" y="306" width="260" height="88" rx="16" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="2.5"/>
+<text x="1420" y="362" font-size="34" fill="{{ink}}">remember</text>
+<line x1="1420" y1="394" x2="1420" y2="458" stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1290" y="462" width="260" height="88" rx="16" fill="{{panel}}" stroke="{{info}}" stroke-width="3"/>
+<text x="1420" y="518" font-size="38" fill="{{ink}}">agent</text>
+<!-- agent and tools loop -->
+<path d="M1550 490 H1650" fill="none" stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1654 522 H1554" fill="none" stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1654" y="462" width="200" height="88" rx="16" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="2.5"/>
+<text x="1754" y="518" font-size="34" fill="{{ink}}">tools</text>
+<text x="1754" y="590" font-size="24" font-weight="600" fill="{{muted}}">documents, orders</text>
+<!-- refund branch -->
+<line x1="1420" y1="550" x2="1420" y2="636" stroke="{{accent}}" stroke-width="3" marker-end="url(#arrowA)"/>
+<rect x="1290" y="640" width="260" height="88" rx="16" fill="{{accent-tint}}" stroke="{{accent}}" stroke-width="3"/>
+<text x="1420" y="696" font-size="34" fill="{{accent-ink}}">refund</text>
+<line x1="1420" y1="728" x2="1420" y2="800" stroke="{{accent}}" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#arrowA)"/>
+<!-- a person -->
+<circle cx="1420" cy="836" r="26" fill="none" stroke="{{accent}}" stroke-width="3"/>
+<path d="M1374 912 Q1420 850 1466 912" fill="none" stroke="{{accent}}" stroke-width="3"/>
+<text x="1420" y="980" font-size="28" font-weight="600" fill="{{soft}}">Over £50? It waits for a person.</text>
+<!-- end -->
+<path d="M1290 506 H1180 V720" fill="none" stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1180" y="760" font-size="28" font-weight="600" fill="{{muted}}">answer</text>
+</g>
+<!-- tests badge -->
+<rect x="1600" y="150" width="230" height="64" rx="32" fill="none" stroke="{{success}}" stroke-width="2.5"/>
+<text x="1715" y="192" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="{{success}}">97 tests pass</text>
+</svg>

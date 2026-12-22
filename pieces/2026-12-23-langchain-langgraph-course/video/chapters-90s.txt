@@ -1,0 +1,8 @@
+0:00 Who it is for
+0:11 What you build
+0:26 A lesson beside your code
+0:35 Free, on a local model
+0:43 The capstone
+0:57 Real tests that pass
+1:08 Reset and compare
+1:17 Liked the course?
