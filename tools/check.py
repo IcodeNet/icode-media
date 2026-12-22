@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Automatic checks for icode-media. Exit code 1 if any check fails.
+
+Every piece (a folder pieces/YYYY-MM-DD-slug/):
+- piece.md has a header block (the lines between --- at the top) with every required field
+  from tools/check-config.json; `date` matches the folder date; `status` is a known status;
+  `parts` names only known parts; a published piece lists where it went out (`published_urls`)
+- every part the header names has its files:
+    article -> article.md with a "# " title
+    cover   -> cover.svg and its rendered cover.png
+    post    -> post.md with one "## " heading per platform
+    video   -> video/script.md, video/thumbnail.png and at least one video/*.mp4
+- every video file is under the size limit (100 MB, GitHub's limit for one file)
+- when `music` is not "none", post.md carries a "Music:" credit line
+- SVG colours are only {{token}} names from design/tokens/dark.json; no <style> elements
+
+Every public text file (.md, .svg, .txt, .json, .yml, .yaml, .html, .csv, .vtt, .srt)
+outside tools/ and .github/:
+- no Unicode look-alike letters (mathematical bold and italic, U+1D400 to U+1D7FF)
+- no marks that say a file is not meant to be public, no local folder paths, no secrets
+  (lists in tools/check-config.json)
+- no client or employer name. This repository is public, so the names are never written in it:
+  they come from the MEDIA_FORBIDDEN_NAMES secret (comma-separated) or from
+  tools/forbidden-names.local.txt (one per line, ignored by git). Matching ignores capital
+  letters and matches whole words only.
+
+It also reports each video's size and the total size of all media.
+"""
+import datetime, html, json, os, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = json.loads((Path(__file__).parent / "check-config.json").read_text())
+TEXT_SUFFIXES = {".md", ".svg", ".txt", ".json", ".yml", ".yaml", ".html", ".csv", ".vtt", ".srt"}
+MEDIA_SUFFIXES = {".mp4", ".mov", ".webm", ".mp3", ".wav", ".png", ".jpg", ".jpeg", ".webp", ".gif"}
+VIDEO_SUFFIXES = {".mp4", ".mov", ".webm"}
+FOLDER = re.compile(r"^(\d{4}-\d{2}-\d{2})-[a-z0-9]+(-[a-z0-9]+)*$")
+COLOUR_ATTR = re.compile(r'\b(fill|stroke|stop-color|flood-color|lighting-color|color)\s*=\s*(["\'])(.*?)\2')
+STYLE_ATTR = re.compile(r'\bstyle\s*=\s*(["\'])(.*?)\1')
+ALLOWED_COLOUR = re.compile(r"^(\{\{[a-z0-9-]+\}\}|none|transparent|url\(#[\w-]+\)|currentColor)$")
+MB = 1024 * 1024
+
+
+def header(text):
+    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not m:
+        return None
+    fields = {}
+    for line in m.group(1).splitlines():
+        if ":" in line and not line.startswith((" ", "-")):
+            k, v = line.split(":", 1)
+            fields[k.strip()] = v.strip()
+    return fields
+
+
+def as_list(value):
+    value = value.strip()
+    if value.startswith("[") and value.endswith("]"):
+        value = value[1:-1]
+    return [v.strip() for v in value.split(",") if v.strip()]
+
+
+def token_names():
+    colour = json.loads((ROOT / "design/tokens/dark.json").read_text())["color"]
+    names = {k for k, v in colour.items() if not v.startswith("radial-gradient")}
+    return names | {"page-bg-start", "page-bg-end"}
+
+
+def svg_problems(svg, known):
+    problems, rel = [], svg.relative_to(ROOT)
+    text = re.sub(r"<!--.*?-->", "", svg.read_text(), flags=re.S)
+    if re.search(r"<(\w+:)?style[\s>]", text):
+        problems.append(f"{rel}: <style> elements are not allowed; set colours on each shape")
+    values = [v for _, _, v in COLOUR_ATTR.findall(text)]
+    for _, style in STYLE_ATTR.findall(text):
+        values += [d.split(":", 1)[1].strip() for d in style.split(";")
+                   if ":" in d and d.split(":", 1)[0].strip() in ("fill", "stroke", "stop-color", "color")]
+    for v in values:
+        if not ALLOWED_COLOUR.match(v):
+            problems.append(f"{rel}: colour '{v}' is not a {{{{token}}}} name")
+    for name in re.findall(r"\{\{([a-z0-9-]+)\}\}", text):
+        if name not in known:
+            problems.append(f"{rel}: unknown token {{{{{name}}}}}")
+    return problems
+
+
+def check_piece(folder, known):
+    problems, notes, name = [], [], folder.name
+    m = FOLDER.match(name)
+    if not m:
+        return [f"{name}: folder name must be YYYY-MM-DD-slug (lower-case words joined by hyphens)"], notes
+    md = folder / "piece.md"
+    if not md.exists():
+        return [f"{name}: piece.md is missing"], notes
+    fields = header(md.read_text())
+    if fields is None:
+        return [f"{name}: piece.md has no header block between --- lines"], notes
+    for f in CONFIG["required_fields"]:
+        if not fields.get(f):
+            problems.append(f"{name}: header field '{f}' is missing or empty")
+    date = fields.get("date", "")[:10]
+    try:
+        datetime.date.fromisoformat(date)
+        if date != m.group(1):
+            problems.append(f"{name}: date {date} does not match the folder date {m.group(1)}")
+    except ValueError:
+        problems.append(f"{name}: date '{date}' is not a date like 2026-12-22")
+    status = fields.get("status", "")
+    if status and status not in CONFIG["statuses"]:
+        problems.append(f"{name}: status '{status}' is not one of {', '.join(CONFIG['statuses'])}")
+    if status == "published" and not as_list(fields.get("published_urls", "")):
+        problems.append(f"{name}: a published piece needs published_urls (where it went out)")
+    parts = as_list(fields.get("parts", ""))
+    for p in parts:
+        if p not in CONFIG["parts"]:
+            problems.append(f"{name}: unknown part '{p}' (known: {', '.join(CONFIG['parts'])})")
+    if "article" in parts:
+        art = folder / "article.md"
+        if not art.exists():
+            problems.append(f"{name}: parts names article but article.md is missing")
+        elif not re.search(r"^# \S", art.read_text(), re.M):
+            problems.append(f"{name}: article.md has no '# ' title")
+    if "cover" in parts:
+        for f in ("cover.svg", "cover.png"):
+            if not (folder / f).exists():
+                problems.append(f"{name}: parts names cover but {f} is missing")
+    post = folder / "post.md"
+    if "post" in parts:
+        if not post.exists():
+            problems.append(f"{name}: parts names post but post.md is missing")
+        elif not re.search(r"^## \S", post.read_text(), re.M):
+            problems.append(f"{name}: post.md needs one '## <platform>' heading per platform")
+    music = fields.get("music", "").lower()
+    if music and music != "none" and post.exists() and "Music:" not in post.read_text():
+        problems.append(f"{name}: the video has music, so post.md needs a 'Music:' credit line")
+    if "video" in parts:
+        vd = folder / "video"
+        for f in ("script.md", "thumbnail.png"):
+            if not (vd / f).exists():
+                problems.append(f"{name}: parts names video but video/{f} is missing")
+        if not list(vd.glob("*.mp4")):
+            problems.append(f"{name}: parts names video but there is no video/*.mp4")
+    for svg in sorted(folder.rglob("*.svg")):
+        problems += svg_problems(svg, known)
+    for png in sorted(folder.glob("*.png")):
+        if not png.with_suffix(".svg").exists() and png.name != "thumbnail.png":
+            notes.append(f"{name}: note, {png.name} has no SVG source")
+    return problems, notes
+
+
+def media_sizes():
+    problems, notes, total = [], [], 0
+    limit = CONFIG["max_video_mb"]
+    for p in sorted(ROOT.rglob("*")):
+        if not p.is_file() or ".git" in p.relative_to(ROOT).parts or p.suffix.lower() not in MEDIA_SUFFIXES:
+            continue
+        size = p.stat().st_size
+        total += size
+        rel = p.relative_to(ROOT)
+        if size >= limit * MB:
+            problems.append(f"{rel}: {size / MB:.1f} MB; every file must be under {limit} MB")
+        if p.suffix.lower() in VIDEO_SUFFIXES:
+            notes.append(f"{rel}: {size / MB:.1f} MB")
+    notes.append(f"all media together: {total / MB:.1f} MB")
+    return problems, notes
+
+
+def forbidden_names():
+    names = os.environ.get("MEDIA_FORBIDDEN_NAMES", "").split(",")
+    local = Path(__file__).parent / "forbidden-names.local.txt"
+    if local.exists():
+        names += local.read_text().splitlines()
+    return [re.sub(r"\s+", " ", n.strip()) for n in names if n.strip() and not n.strip().startswith("#")]
+
+
+def public_files():
+    for p in sorted(ROOT.rglob("*")):
+        rel = p.relative_to(ROOT).parts
+        if p.is_file() and p.suffix in TEXT_SUFFIXES and rel[0] not in ("tools", ".github", ".git"):
+            yield p
+
+
+def check_public_text(names):
+    problems = []
+    marks = CONFIG["forbidden_marks"]["phrases"]
+    patterns = [re.compile(p, re.I) for p in CONFIG["forbidden_patterns"]["patterns"]]
+    for p in public_files():
+        text = p.read_text()
+        versions = [html.unescape(text)]
+        if p.suffix in (".svg", ".html"):
+            versions.append(html.unescape(re.sub(r"<[^>]+>", " ", text)))
+        versions = [re.sub(r"\s+", " ", v) for v in versions]
+        rel = p.relative_to(ROOT)
+        if re.search("[\U0001D400-\U0001D7FF]", text):
+            problems.append(f"{rel}: Unicode look-alike letters found; use plain text or real bold")
+        for mark in marks:
+            if any(re.search(r"(?<!\w)" + re.escape(mark) + r"(?!\w)", v) for v in versions):
+                problems.append(f"{rel}: the mark '{mark}' says this is not meant to be public")
+        for pat in patterns:
+            if any(pat.search(v) for v in versions):
+                problems.append(f"{rel}: a local folder path or a secret matches the pattern {pat.pattern}")
+        for name in names:
+            # Never print the matched name: the list is secret.
+            pattern = r"(?<!\w)" + re.escape(name) + r"(?!\w)"
+            if any(re.search(pattern, v, re.I) for v in versions):
+                problems.append(f"{rel}: a name from the forbidden list appears (clients and employers are never named)")
+                break
+    return problems
+
+
+def main():
+    names = forbidden_names()
+    if not names:
+        msg = "names check skipped: set MEDIA_FORBIDDEN_NAMES or create tools/forbidden-names.local.txt"
+        print(f"::warning::{msg}" if os.environ.get("CI") else f"note: {msg}")
+    known = token_names()
+    problems = []
+    pieces = ROOT / "pieces"
+    for folder in sorted(pieces.iterdir()) if pieces.exists() else []:
+        if folder.is_dir():
+            p, notes = check_piece(folder, known)
+            problems += p
+            for line in notes:
+                print(line)
+    p, notes = media_sizes()
+    problems += p
+    for line in notes:
+        print(line)
+    problems += check_public_text(names)
+    problems = list(dict.fromkeys(problems))
+    for p in problems:
+        print("FAIL", p)
+    print("all checks passed" if not problems else f"{len(problems)} problem(s)")
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()

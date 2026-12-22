@@ -1,0 +1,23 @@
+{
+  "_about": "Settings for tools/check.py. This repository is public, so real client and employer names are never written here: they come from the MEDIA_FORBIDDEN_NAMES GitHub secret (comma-separated) or, on your own computer, from tools/forbidden-names.local.txt (one name per line, ignored by git).",
+  "max_video_mb": 100,
+  "statuses": ["draft", "in-review", "approved", "published"],
+  "parts": ["article", "cover", "post", "video"],
+  "required_fields": ["title", "date", "audience", "platforms", "status", "parts", "music"],
+  "forbidden_marks": {
+    "_about": "Matched exactly as written (capital letters count). Marks that say a file is not meant to be public.",
+    "phrases": ["PRIVATE", "DO NOT PUBLISH", "DO NOT SHARE", "CONFIDENTIAL", "INTERNAL ONLY"]
+  },
+  "forbidden_patterns": {
+    "_about": "Regular expressions, ignoring capital letters. Local folders and secrets that must never be public.",
+    "patterns": [
+      "/Users/[A-Za-z0-9._-]+/",
+      "~/dev/",
+      "/home/[A-Za-z0-9._-]+/",
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "\\bgh[pousr]_[A-Za-z0-9]{20,}",
+      "\\bsk-[A-Za-z0-9_-]{20,}",
+      "\\bAKIA[0-9A-Z]{16}\\b"
+    ]
+  }
+}

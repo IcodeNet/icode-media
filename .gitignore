@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Names that must never appear in public files. Kept out of git; see tools/check-config.json.
+tools/forbidden-names.local.txt
+.DS_Store

@@ -1,0 +1,19 @@
+# AGENTS.md
+
+Rules for every agent working in this repository. **The repository is public.** Everything committed here can be read by anyone, for ever, so check every file as if a client, a competitor and a journalist will read it.
+
+1. **What this is.** iCode's marketing pieces for every platform (LinkedIn, YouTube, the icode.net website and others): videos, articles, covers and the short posts that share them. Each piece is modelled on an Icode-newsletter edition: cover, article, post and video, in one folder.
+2. **iCode is a team, never one person.** iCode.net Limited is a team assembled for each project. Write "iCode", "we" or "the team" in iCode's voice. A piece made for the owner's personal profile may use "I", and its `piece.md` says so.
+3. **One public contact:** byron@icode.net. No other email address, phone number or home address.
+4. **Never name clients or employers.** Describe experience by sector only: fintech, banking, Formula One, utilities. No project details, internal names or real figures from client work. The names to watch for live outside this repository (see rule 11).
+5. **Synthetic data only.** Every customer, account, figure and person shown on screen is fictional and labelled so (for example "Fictional customer and data" on the close card). No real personal data, no real chats, no screenshots of real systems with real data.
+6. **Explain every term.** Technical terms stay, but each is explained in plain English the first time it appears. No unexplained ids, codes or numbers: give each a title, a short explanation or a link to where it is defined.
+7. **Every piece is a pull request** in `pieces/YYYY-MM-DD-slug/` (the date the piece was made or goes out; the slug is a short name in lower-case words joined by hyphens). See [README.md](README.md) for the folder layout.
+8. **Independent review, and the owner publishes.** The agent that made a piece never approves it. A separate review checks the style guide, the facts, the names, the stills of every video and the human-reader rule (rule 6). Only the owner merges a piece and publishes it on any platform. Nothing here posts anywhere on its own.
+9. **Videos stay under 100 MB each** (GitHub's limit for one file), so no paid large-file storage is needed. Re-encode before committing if a render is larger.
+10. **Credit every licence.** Music, fonts, footage or images from others are credited in `piece.md` (`music:` field) and in `post.md` (a `Music:` line), in the form their licence asks for. The synthetic narration voice is disclosed too ("AI-generated voice").
+11. **No secrets and nothing private.** No credentials, tokens, keys, local folder paths, internal notes or marks saying a file is private or not for publishing. The forbidden client and employer names come from the `MEDIA_FORBIDDEN_NAMES` GitHub secret, or from `tools/forbidden-names.local.txt` on your own computer (ignored by git); never write them in any committed file, pull request or commit message.
+12. **Check before committing.** Read every text file, and look at stills of every video (one frame about every 15 seconds) before a piece goes into a pull request. If anything looks unsafe to publish, leave that piece out and say why in the pull request; never quietly cut or change it.
+13. **Style.** Follow [docs/style-guide.md](docs/style-guide.md): British English, present tense, plain words, real formatting (no Unicode look-alike bold letters).
+14. **Small pull requests.** Every change also updates the documentation it affects, including the list of pieces in [README.md](README.md).
+15. **Tools.** `python3 tools/check.py` runs the automatic checks; `python3 tools/render.py` turns cover and diagram SVGs into PNGs, filling `{{token}}` colours from `design/tokens/dark.json`. Run both before opening a pull request; the `checks` workflow runs them again on GitHub.
