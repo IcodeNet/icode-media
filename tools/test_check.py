@@ -158,5 +158,46 @@ class CheckTest(unittest.TestCase):
         self.assertIn("[redacted]", r.stdout)
         self.assertIn("appears in this file or folder name", r.stdout)
 
+    def test_adjacent_html_paragraphs_do_not_join(self):
+        (self.piece / "notes.html").write_text("<p>Example</p><p>Co</p><div>Example</div><br>Co<li>Example</li><li>Co</li>")
+        self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
+
+    def test_svg_text_in_separately_positioned_tspans_does_not_join(self):
+        (self.piece / "cover.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><text x="10" y="20"><tspan x="10" dy="0">Example</tspan>'
+            '<tspan x="10" dy="40">Co</tspan></text><text x="0" y="90">Example</text><text x="0" y="99">Co</text></svg>')
+        self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
+
+    def test_inline_html_tags_still_join(self):
+        (self.piece / "notes.html").write_text("<p>We met <strong>Example</strong><em>Co</em> and <a href='#'>Exam</a><span>pleCo</span>.</p>")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("notes.html: a name from the forbidden list appears", r.stdout)
+
+    def test_markdown_lines_do_not_join(self):
+        self.add_to_post("Example\nCo\n\nExample\n\nCo")
+        self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
+
+    def test_html_and_svg_in_tools_are_scanned(self):
+        (self.tmp / "tools" / "preview.html").write_text("<p>Made for ExampleCo</p>")
+        (self.tmp / "tools" / "sub").mkdir()
+        (self.tmp / "tools" / "sub" / "check-config.json").write_text('{"note": "ExampleCo"}')
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("tools/preview.html", r.stdout)
+        self.assertIn("tools/sub/check-config.json", r.stdout)
+
+    def test_redaction_covers_spaces_hyphens_and_dots(self):
+        piece = (self.piece / "piece.md").read_text().replace("status: draft", "status: Example  Co")
+        (self.piece / "piece.md").write_text(piece)
+        (self.piece / "Example-Co.mp4").write_bytes(b"x")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "Example Co"})
+        self.assertEqual(r.returncode, 1)
+        out = r.stdout.lower()
+        for leaked in ("example  co", "example-co", "example co"):
+            self.assertNotIn(leaked, out)
+        self.assertIn("[redacted].mp4", r.stdout)
+        self.assertIn("appears in this file or folder name", r.stdout)
+
 if __name__ == "__main__":
     unittest.main()

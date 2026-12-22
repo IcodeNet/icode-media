@@ -227,20 +227,43 @@ def check_public_text(names):
     return problems
 
 
+INLINE_TAGS = {"b", "i", "em", "strong", "span", "a", "code", "u", "s", "small", "sub", "sup", "mark", "abbr", "tspan"}
+POSITION_ATTR = re.compile(r"\s(x|y|dx|dy)\s*=", re.I)
+TAG = re.compile(r"<\s*/?\s*([A-Za-z][\w:-]*)([^>]*)>")
+
+
+def _tag_gap(m):
+    """Remove an inline tag with no gap; turn any other tag (a paragraph, a line break, a list item,
+    a table cell, an SVG <text> or a <tspan> placed at its own x/y/dx/dy position) into a space."""
+    name, attrs = m.group(1).lower().split(":")[-1], m.group(2)
+    if name in INLINE_TAGS and not (name == "tspan" and POSITION_ATTR.search(attrs)):
+        return ""
+    return " "
+
+
 def joined_versions(text, suffix):
-    """The visible text with markup removed and NOT replaced by a space, so a name split across
-    inline elements (<b>Exam</b>ple, **Exam**ple, `Exam`ple) is still found."""
+    """The visible text with inline markup removed and NOT replaced by a space, so a name split
+    across inline elements (<b>Exam</b>ple, **Exam**ple, `Exam`ple) is still found. Block
+    boundaries (paragraphs, line breaks, list items, cells, positioned SVG text) stay spaces."""
     out = []
     if suffix in (".svg", ".html"):
-        out.append(html.unescape(re.sub(r"<[^>]+>", "", text)))
+        out.append(html.unescape(TAG.sub(_tag_gap, text)))
+    # Markdown: inline markers go; line breaks stay as spaces (collapsed below).
     out.append(html.unescape(re.sub(r"[*_`~]", "", text)))
     return [re.sub(r"\s+", " ", v) for v in out]
 
 
+def name_pattern(name):
+    """One forbidden name as a pattern: its words may be separated by any run of spaces, hyphens,
+    underscores or dots, and capitals are ignored. Used both to find and to redact a name."""
+    words = [re.escape(w) for w in re.split(r"[\s\-_.]+", name) if w]
+    return re.compile(r"(?<![^\W_])" + r"[\s\-_.]+".join(words) + r"(?![^\W_])", re.I)
+
+
 def name_found(names, versions):
     for name in names:
-        pattern = r"(?<!\w)" + re.escape(name) + r"(?!\w)"
-        if any(re.search(pattern, v, re.I) for v in versions):
+        pattern = name_pattern(name)
+        if any(pattern.search(v) for v in versions):
             return True
     return False
 
@@ -264,7 +287,8 @@ def check_names_everywhere(names):
 def redact(line, names):
     """Replace every forbidden name in a line the checker is about to print."""
     for name in sorted(names, key=len, reverse=True):
-        line = re.sub(re.escape(name), "[redacted]", line, flags=re.I)
+        line = re.sub(r"[\s\-_.]+".join(re.escape(w) for w in re.split(r"[\s\-_.]+", name) if w),
+                      "[redacted]", line, flags=re.I)
     return line
 
 
@@ -273,8 +297,10 @@ def tool_files():
     for top in ("tools", ".github"):
         base = ROOT / top
         for p in sorted(base.rglob("*")) if base.exists() else []:
-            if (p.is_file() and p.suffix in TOOL_SUFFIXES and p.name != "check-config.json"
-                    and "__pycache__" not in p.parts and p.name != "forbidden-names.local.txt"):
+            if (p.is_file() and p.suffix in TOOL_SUFFIXES | TEXT_SUFFIXES
+                    and p != ROOT / "tools" / "check-config.json"
+                    and p != ROOT / "tools" / "forbidden-names.local.txt"
+                    and "__pycache__" not in p.parts):
                 yield p
 
 
