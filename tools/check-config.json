@@ -1,0 +1,50 @@
+{
+  "_about": "Settings for tools/check.py. This repository is public, so real client and employer names are never written here: they come from the MEDIA_FORBIDDEN_NAMES GitHub secret (comma-separated) or, on your own computer, from tools/forbidden-names.local.txt (one name per line, ignored by git).",
+  "max_video_mb": 100,
+  "statuses": [
+    "draft",
+    "in-review",
+    "approved",
+    "published"
+  ],
+  "parts": [
+    "article",
+    "cover",
+    "post",
+    "video"
+  ],
+  "required_fields": [
+    "title",
+    "date",
+    "audience",
+    "platforms",
+    "status",
+    "parts",
+    "music"
+  ],
+  "forbidden_marks": {
+    "_about": "Marks that say a file is not meant to be public. 'phrases' match exactly as written (capital letters count), because 'private' and 'confidential' are ordinary words in lower case. 'phrases_any_case' ignore capital letters.",
+    "phrases": [
+      "PRIVATE",
+      "CONFIDENTIAL"
+    ],
+    "phrases_any_case": [
+      "DO NOT PUBLISH",
+      "DO NOT SHARE",
+      "INTERNAL ONLY",
+      "NOT FOR PUBLICATION"
+    ]
+  },
+  "forbidden_patterns": {
+    "_about": "Regular expressions, ignoring capital letters. Local folders and secrets that must never be public. These are also searched for in tools/ and .github/ (except this file).",
+    "patterns": [
+      "/Users/[A-Za-z0-9._-]+/",
+      "~/dev/",
+      "/home/[A-Za-z0-9._-]+/",
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "\\bgh[pousr]_[A-Za-z0-9]{20,}",
+      "\\bsk-[A-Za-z0-9_-]{20,}",
+      "\\bAKIA[0-9A-Z]{16}\\b"
+    ]
+  }
+}
