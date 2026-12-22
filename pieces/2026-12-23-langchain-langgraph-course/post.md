@@ -4,11 +4,11 @@ Drafts for the owner to edit and publish, in iCode's voice ("we"). Replace each 
 
 ## LinkedIn
 
-Never built an AI agent? If you write Python, our free course gets you from a first model call to a working support agent, in 16 lessons.
+Never built an AI agent (a program that uses a language model to decide what to do next)? If you write Python, our free course gets you from a first model call to a working support agent, in 16 lessons.
 
 You build it one tested piece at a time: tools, a first agent, answers from your own documents (RAG, retrieval-augmented generation), memory, and a graph that pauses for a person. The capstone is a support agent for a fictional shop, and its tests prove the rules: a refund over £50 waits for a person to approve it.
 
-It runs free on a local model through Ollama, with no API key, and every step has real tests that use fake models, so they need no network.
+It runs free on your own computer through Ollama (a free tool that runs models locally), with no API key (the secret a paid provider uses to bill you), and every step has real tests that use fake models (stand-ins with answers written in advance), so they need no network.
 
 Start the course: [link to the course]
 The full story, with screenshots: [link to the article]
@@ -21,13 +21,13 @@ Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (
 
 ## X
 
-Never built an AI agent? Our free LangChain + LangGraph course takes a Python developer from a first model call to a support agent that waits for a person before a refund over £50. 16 lessons, a free local model, real tests that pass. [link to the course]
+Never built an AI agent, a program that lets a language model decide what to do next? Our free Python course goes from a first model call to a support agent that waits for a person before a refund over £50. A free model on your own computer, real tests. [link to the course]
 
 ## YouTube
 
 Build your first AI agent in Python: the free LangChain and LangGraph course
 
-A free, hands-on course for Python developers who have never built an AI agent. Sixteen lessons take you from a first model call to a support agent for a fictional shop: it answers from documents, looks up orders with tools, remembers customers, and waits for a person before a large refund. It runs on a free local model through Ollama, and every step has real tests that use fake models, so they need no API key and no network. The course runs in Icode Workshop, our course engine: reset your code to the starter, or compare it with the solution, side by side.
+A free, hands-on course for Python developers who have never built an AI agent (a program that uses a language model to decide what to do next). It teaches LangChain, a library that gives every model the same interface, and LangGraph, which runs an agent as a graph that can pause and resume. Sixteen lessons take you from a first model call to a support agent for a fictional shop: it answers from documents, looks up orders with tools, remembers customers, and waits for a person before a large refund. It runs on a free model on your own computer through Ollama (a free tool that runs models locally), and every step has real tests that use fake models (stand-ins with answers written in advance), so they need no API key (the secret a paid provider uses to bill you) and no network. The course runs in Icode Workshop, our course engine: reset your code to the starter, or compare it with the solution, side by side.
 
 Start the course (free, public on GitHub): [link to the course]
 Read the article: [link to the article]
