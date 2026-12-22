@@ -115,6 +115,29 @@ class CheckTest(unittest.TestCase):
         for fragment in ("example", "bank", "plc", "exampl"):
             self.assertNotIn(fragment, out)
 
+    def assert_name_never_printed(self, old, new, expect, names="Example Bank Plc"):
+        piece = (self.piece / "piece.md").read_text().replace(old, new)
+        (self.piece / "piece.md").write_text(piece)
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": names})
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertIn(expect, r.stdout)
+        for fragment in ("example", "bank", "plc", "exampl"):
+            self.assertNotIn(fragment, r.stdout.lower())
+
+    def test_name_wrapped_onto_a_second_header_line_in_date_is_never_printed(self):
+        self.assert_name_never_printed("date: 2026-01-05", "date: Example\n  Bank Plc", "is not a date")
+
+    def test_name_wrapped_onto_a_second_header_line_in_status_is_never_printed(self):
+        self.assert_name_never_printed("status: draft", "status: Example\n  Bank Plc", "status '[redacted]'")
+
+    def test_name_wrapped_onto_a_second_header_line_in_platforms_is_never_printed(self):
+        self.assert_name_never_printed("platforms: [LinkedIn]", "platforms: [LinkedIn, Example\n Bank Plc]",
+                                       "platforms names [redacted]")
+
+    def test_near_name_in_date_field_is_never_printed_even_in_part(self):
+        # "xExample Bank Plc" is not the whole-word name, so only the date rule keeps it out.
+        self.assert_name_never_printed("date: 2026-01-05", "date: xExample Bank Plc", "is not a date")
+
     def test_every_declared_platform_needs_a_heading(self):
         piece = (self.piece / "piece.md").read_text().replace("platforms: [LinkedIn]", "platforms: [LinkedIn, YouTube]")
         (self.piece / "piece.md").write_text(piece)
@@ -204,7 +227,17 @@ class CheckTest(unittest.TestCase):
                 self.assertNotIn(value, out)
                 self.assertNotIn("exam", out.lower())
                 self.assertNotIn("pleco", out.lower())
-                self.assertIn("2026-01-05-test: [redacted] (this line held a forbidden name split by markup", r.stdout)
+                # piece.md holds the name, so every header value in the piece's messages is redacted.
+                self.assertIn("2026-01-05-test: status '[redacted]' is not one of", r.stdout)
+
+    def test_line_with_a_name_split_by_markup_is_hidden_after_the_file_name(self):
+        (self.piece / "cover.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="**Exam**pleCo"/></svg>')
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("exam", r.stdout.lower())
+        self.assertIn("pieces/2026-01-05-test/cover.svg: [redacted] (this line held a forbidden name split by markup",
+                      r.stdout)
 
     def test_markdown_lines_do_not_join(self):
         self.add_to_post("Example\nCo\n\nExample\n\nCo")

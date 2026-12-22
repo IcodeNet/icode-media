@@ -24,4 +24,4 @@ A silent 70-second look at Eunomia: a customer asks about their savings; the obs
 
 Every customer, account, bank and balance shown is fictional. Contact: byron@icode.net
 
-No narration and no music. Fictional customer and data.
+No narration and no music.

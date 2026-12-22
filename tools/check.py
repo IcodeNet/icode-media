@@ -29,10 +29,12 @@ Every file in tools/ and .github/ (except tools/check-config.json, which holds t
   letters and matches whole words only; it also reads the text with inline markup removed and
   joined (HTML and SVG tags in .html, .svg and .md files, and Markdown markers such as ** and `,
   so <b>Exam</b>ple or **Exam**ple is still found), and looks at file and folder names. Names
-  are never printed: every line the checker prints has them replaced by [redacted], a line whose
-  text still holds a name once markup is removed is hidden after its file or folder name, and a
-  value is checked in full before it is cut short for printing. When the list is empty the names
-  check is skipped with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
+  are never printed: every line the checker prints has them replaced by [redacted], and a line
+  whose text still holds a name once markup is removed is hidden after its file or folder name.
+  If piece.md holds a name anywhere, every header value in that piece's messages is printed as
+  [redacted] (a value wrapped onto a second line would otherwise be cut short), and a date is
+  printed only when it is a valid date. When the list is empty the names check is skipped with
+  a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
   or with --require-names, where an empty list fails the run: a green tick on main always means
   the names were checked.
 
@@ -105,32 +107,39 @@ def check_piece(folder, known, names=()):
     md = folder / "piece.md"
     if not md.exists():
         return [f"{name}: piece.md is missing"], notes
-    fields = header(md.read_text())
+    text = md.read_text()
+    fields = header(text)
     if fields is None:
         return [f"{name}: piece.md has no header block between --- lines"], notes
+    # header() keeps only the first line of each field, so a name wrapped onto a second header
+    # line would be cut short and slip past redaction. If piece.md holds a name anywhere, every
+    # header value is printed as [redacted] in this piece's messages.
+    hidden = bool(names) and name_found(names, plain_versions(text, ".md") + joined_versions(text, ".md"))
+
+    def show(value):
+        return "[redacted]" if hidden else value
+
     for f in CONFIG["required_fields"]:
         if not fields.get(f):
             problems.append(f"{name}: header field '{f}' is missing or empty")
-    # Check the whole value for forbidden names before it is cut, so a cut can never print part
-    # of a name (`date: Example Bank` cut to 10 characters would print 'Example Ba').
-    full_date = fields.get("date", "")
-    date = full_date[:10]
-    shown = "[redacted]" if names and name_found(names, [full_date] + joined_versions(full_date, ".md")) else date
+    # The date is printed only when it is a valid date, which cannot hold a name; it is never
+    # cut short, because a cut value can hold part of a name that redaction no longer matches.
+    date = fields.get("date", "")
     try:
         datetime.date.fromisoformat(date)
         if date != m.group(1):
-            problems.append(f"{name}: date {shown} does not match the folder date {m.group(1)}")
+            problems.append(f"{name}: date {date} does not match the folder date {m.group(1)}")
     except ValueError:
-        problems.append(f"{name}: date '{shown}' is not a date like 2026-12-22")
+        problems.append(f"{name}: the date field is not a date like 2026-12-22")
     status = fields.get("status", "")
     if status and status not in CONFIG["statuses"]:
-        problems.append(f"{name}: status '{status}' is not one of {', '.join(CONFIG['statuses'])}")
+        problems.append(f"{name}: status '{show(status)}' is not one of {', '.join(CONFIG['statuses'])}")
     if status == "published" and not as_list(fields.get("published_urls", "")):
         problems.append(f"{name}: a published piece needs published_urls (where it went out)")
     parts = as_list(fields.get("parts", ""))
     for p in parts:
         if p not in CONFIG["parts"]:
-            problems.append(f"{name}: unknown part '{p}' (known: {', '.join(CONFIG['parts'])})")
+            problems.append(f"{name}: unknown part '{show(p)}' (known: {', '.join(CONFIG['parts'])})")
     if "article" in parts:
         art = folder / "article.md"
         if not art.exists():
@@ -152,7 +161,7 @@ def check_piece(folder, known, names=()):
                 problems.append(f"{name}: post.md needs one '## <platform>' heading per platform")
             for plat in platforms:
                 if plat.lower() not in headings:
-                    problems.append(f"{name}: platforms names {plat} but post.md has no '## {plat}' heading")
+                    problems.append(f"{name}: platforms names {show(plat)} but post.md has no '## {show(plat)}' heading")
     music = fields.get("music", "").lower()
     if music and music != "none":
         if not post.exists():
@@ -206,6 +215,15 @@ def public_files():
             yield p
 
 
+def plain_versions(text, suffix):
+    """The text as written and, for .svg and .html, with tags turned into spaces; entities decoded
+    and runs of white space collapsed. Used with joined_versions to look for forbidden names."""
+    versions = [html.unescape(text)]
+    if suffix in (".svg", ".html"):
+        versions.append(html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    return [re.sub(r"\s+", " ", v) for v in versions]
+
+
 def check_public_text(names):
     problems = []
     marks = CONFIG["forbidden_marks"]["phrases"]
@@ -213,10 +231,7 @@ def check_public_text(names):
     patterns = [re.compile(p, re.I) for p in CONFIG["forbidden_patterns"]["patterns"]]
     for p in public_files():
         text = p.read_text()
-        versions = [html.unescape(text)]
-        if p.suffix in (".svg", ".html"):
-            versions.append(html.unescape(re.sub(r"<[^>]+>", " ", text)))
-        versions = [re.sub(r"\s+", " ", v) for v in versions]
+        versions = plain_versions(text, p.suffix)
         rel = p.relative_to(ROOT)
         if re.search("[\U0001D400-\U0001D7FF]", text):
             problems.append(f"{rel}: Unicode look-alike letters found; use plain text or real bold")
