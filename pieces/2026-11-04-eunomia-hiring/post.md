@@ -33,6 +33,6 @@ For hiring managers and engineering leaders: the engineering behind Eunomia, iCo
 - OpenAI, Azure and local AI models are chosen by a setting, and the whole interface restyles from shared design tokens (named colours and sizes kept in one place).
 - Decisions are written down as decision records (short notes of what was decided and why), and every new failure becomes an eval before it is fixed.
 
-Every customer and figure shown is fictional. Contact: byron@icode.net
+Every customer, account and balance shown is fictional; the eval and test results are real, measured on 4 Nov 2026. Contact: byron@icode.net
 
 Music: "Inspired" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Narration: AI-generated voice (Kokoro-82M, voice bf_emma).

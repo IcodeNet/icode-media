@@ -8,10 +8,10 @@ Every piece (a folder pieces/YYYY-MM-DD-slug/):
 - every part the header names has its files:
     article -> article.md with a "# " title
     cover   -> cover.svg and its rendered cover.png
-    post    -> post.md with one "## " heading per platform
+    post    -> post.md with a "## <platform>" heading for every platform in `platforms`
     video   -> video/script.md, video/thumbnail.png and at least one video/*.mp4
 - every video file is under the size limit (100 MB, GitHub's limit for one file)
-- when `music` is not "none", post.md carries a "Music:" credit line
+- when `music` is not "none", post.md exists and carries a "Music:" credit line
 - SVG colours are only {{token}} names from design/tokens/dark.json; no <style> elements
 
 Every public text file (.md, .svg, .txt, .json, .yml, .yaml, .html, .csv, .vtt, .srt)
@@ -21,11 +21,14 @@ outside tools/ and .github/:
   (lists in tools/check-config.json; multi-word marks such as "do not publish" ignore capitals)
 
 Every file in tools/ and .github/ (except tools/check-config.json, which holds the lists):
-- no local folder paths and no secrets
+- no local folder paths, no secrets and no forbidden names (the marks are not checked there,
+  because the checker's tests must contain them)
 - no client or employer name. This repository is public, so the names are never written in it:
   they come from the MEDIA_FORBIDDEN_NAMES secret (comma-separated) or from
   tools/forbidden-names.local.txt (one per line, ignored by git). Matching ignores capital
-  letters and matches whole words only. When the list is empty the names check is skipped
+  letters and matches whole words only; it also reads the text with markup removed and
+  joined (so <b>Exam</b>ple or **Exam**ple is still found), and looks at file names. Names
+  are never printed: every line the checker prints has them replaced by [redacted]. When the list is empty the names check is skipped
   with a warning, except on a push to main (GITHUB_EVENT_NAME=push, GITHUB_REF=refs/heads/main)
   or with --require-names, where an empty list fails the run: a green tick on main always means
   the names were checked.
@@ -135,11 +138,20 @@ def check_piece(folder, known):
     if "post" in parts:
         if not post.exists():
             problems.append(f"{name}: parts names post but post.md is missing")
-        elif not re.search(r"^## \S", post.read_text(), re.M):
-            problems.append(f"{name}: post.md needs one '## <platform>' heading per platform")
+        else:
+            headings = {h.strip().lower() for h in re.findall(r"^## (.+)$", post.read_text(), re.M)}
+            platforms = as_list(fields.get("platforms", ""))
+            if not headings:
+                problems.append(f"{name}: post.md needs one '## <platform>' heading per platform")
+            for plat in platforms:
+                if plat.lower() not in headings:
+                    problems.append(f"{name}: platforms names {plat} but post.md has no '## {plat}' heading")
     music = fields.get("music", "").lower()
-    if music and music != "none" and post.exists() and "Music:" not in post.read_text():
-        problems.append(f"{name}: the video has music, so post.md needs a 'Music:' credit line")
+    if music and music != "none":
+        if not post.exists():
+            problems.append(f"{name}: the video has music, so the piece needs post.md with a 'Music:' credit line")
+        elif "Music:" not in post.read_text():
+            problems.append(f"{name}: the video has music, so post.md needs a 'Music:' credit line")
     if "video" in parts:
         vd = folder / "video"
         for f in ("script.md", "thumbnail.png"):
@@ -210,17 +222,54 @@ def check_public_text(names):
         for pat in patterns:
             if any(pat.search(v) for v in versions):
                 problems.append(f"{rel}: a local folder path or a secret matches the pattern {pat.pattern}")
-        for name in names:
-            # Never print the matched name: the list is secret.
-            pattern = r"(?<!\w)" + re.escape(name) + r"(?!\w)"
-            if any(re.search(pattern, v, re.I) for v in versions):
-                problems.append(f"{rel}: a name from the forbidden list appears (clients and employers are never named)")
-                break
+        if name_found(names, versions + joined_versions(text, p.suffix)):
+            problems.append(f"{rel}: a name from the forbidden list appears (clients and employers are never named)")
     return problems
 
 
+def joined_versions(text, suffix):
+    """The visible text with markup removed and NOT replaced by a space, so a name split across
+    inline elements (<b>Exam</b>ple, **Exam**ple, `Exam`ple) is still found."""
+    out = []
+    if suffix in (".svg", ".html"):
+        out.append(html.unescape(re.sub(r"<[^>]+>", "", text)))
+    out.append(html.unescape(re.sub(r"[*_`~]", "", text)))
+    return [re.sub(r"\s+", " ", v) for v in out]
+
+
+def name_found(names, versions):
+    for name in names:
+        pattern = r"(?<!\w)" + re.escape(name) + r"(?!\w)"
+        if any(re.search(pattern, v, re.I) for v in versions):
+            return True
+    return False
+
+
+def check_names_everywhere(names):
+    """Forbidden names in file and folder names anywhere, and in the text of tools/ and .github/."""
+    problems = []
+    for p in sorted(ROOT.rglob("*")):
+        rel = p.relative_to(ROOT)
+        if ".git" in rel.parts or "__pycache__" in rel.parts:
+            continue
+        if name_found(names, [re.sub(r"[-_.]", " ", str(rel)), str(rel)]):
+            problems.append(f"{rel}: a name from the forbidden list appears in this file or folder name")
+    for p in tool_files():
+        text = p.read_text()
+        if name_found(names, [re.sub(r"\s+", " ", text)] + joined_versions(text, p.suffix)):
+            problems.append(f"{p.relative_to(ROOT)}: a name from the forbidden list appears (clients and employers are never named)")
+    return problems
+
+
+def redact(line, names):
+    """Replace every forbidden name in a line the checker is about to print."""
+    for name in sorted(names, key=len, reverse=True):
+        line = re.sub(re.escape(name), "[redacted]", line, flags=re.I)
+    return line
+
+
 def tool_files():
-    """Files in tools/ and .github/, scanned for local paths and secrets only."""
+    """Files in tools/ and .github/, scanned for local paths, secrets and forbidden names (not the marks)."""
     for top in ("tools", ".github"):
         base = ROOT / top
         for p in sorted(base.rglob("*")) if base.exists() else []:
@@ -262,14 +311,15 @@ def main():
             p, notes = check_piece(folder, known)
             problems += p
             for line in notes:
-                print(line)
+                print(redact(line, names))
     p, notes = media_sizes()
     problems += p
     for line in notes:
-        print(line)
+        print(redact(line, names))
     problems += check_public_text(names)
     problems += check_tool_files()
-    problems = list(dict.fromkeys(problems))
+    problems += check_names_everywhere(names)
+    problems = list(dict.fromkeys(redact(p, names) for p in problems))
     for p in problems:
         print("FAIL", p)
     print("all checks passed" if not problems else f"{len(problems)} problem(s)")

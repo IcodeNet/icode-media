@@ -106,5 +106,57 @@ class CheckTest(unittest.TestCase):
         self.assertNotIn("example bank", r.stdout.lower())
 
 
+    def test_every_declared_platform_needs_a_heading(self):
+        piece = (self.piece / "piece.md").read_text().replace("platforms: [LinkedIn]", "platforms: [LinkedIn, YouTube]")
+        (self.piece / "piece.md").write_text(piece)
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("no '## YouTube' heading", r.stdout)
+        self.add_to_post("## YouTube\n\nA description.")
+        self.assertEqual(self.run_check().returncode, 0)
+
+    def test_music_without_post_md_fails(self):
+        piece = (self.piece / "piece.md").read_text().replace("parts: [post]", "parts: [article]").replace(
+            "music: none", 'music: "A tune" by Someone, CC BY 4.0')
+        (self.piece / "piece.md").write_text(piece)
+        (self.piece / "article.md").write_text("# An article\n")
+        (self.piece / "post.md").unlink()
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("needs post.md with a 'Music:' credit line", r.stdout)
+
+    def test_name_split_by_svg_markup_is_found(self):
+        (self.piece / "cover.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"><text><tspan>Example</tspan><tspan>Co</tspan></text></svg>')
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("cover.svg: a name from the forbidden list appears", r.stdout)
+
+    def test_name_split_by_markdown_bold_is_found(self):
+        self.add_to_post("We worked with **Example**Co last year.")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("a name from the forbidden list appears", r.stdout)
+
+    def test_separate_words_are_not_joined_into_a_name(self):
+        self.add_to_post("An example. Co-workers welcome.")
+        self.assertEqual(self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"}).returncode, 0)
+
+    def test_name_in_tools_file_is_found(self):
+        (self.tmp / "tools" / "notes.md").write_text("Made for ExampleCo.\n")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("tools/notes.md", r.stdout)
+
+    def test_names_are_redacted_from_every_printed_line(self):
+        piece = (self.piece / "piece.md").read_text().replace("status: draft", "status: ExampleCo")
+        (self.piece / "piece.md").write_text(piece)
+        (self.piece / "exampleco-notes.png").write_bytes(b"x")
+        r = self.run_check({"MEDIA_FORBIDDEN_NAMES": "ExampleCo"})
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("exampleco", (r.stdout + r.stderr).lower())
+        self.assertIn("[redacted]", r.stdout)
+        self.assertIn("appears in this file or folder name", r.stdout)
+
 if __name__ == "__main__":
     unittest.main()
