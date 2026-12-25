@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<!-- Colours are iCode design-token names in double braces, filled in from design/tokens/dark.json by tools/render.py. -->
+<!-- The drawing on the right is the learning path: six steps climbing from a first model to reviewed changes. -->
+<defs>
+<radialGradient id="bg" cx="30%" cy="20%" r="75%"><stop offset="0" stop-color="{{page-bg-start}}"/><stop offset="0.6" stop-color="{{page-bg-end}}"/><stop offset="1" stop-color="{{page-bg-end}}"/></radialGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="{{page-bg-start}}" stop-opacity="0.7"/><stop offset="1" stop-color="{{page-bg-start}}" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="{{ink}}" stroke-opacity="0.04"/></pattern>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+<circle cx="1480" cy="540" r="460" fill="url(#glow)"/>
+
+<!-- Title block -->
+<text x="120" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="2" fill="{{accent}}">Byron Thanopoulos</text>
+<text x="112" y="440" font-family="Inter, Helvetica, Arial, sans-serif" font-size="160" font-weight="900" fill="{{ink}}">Start here</text>
+<text font-family="Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="{{soft}}">
+<tspan x="120" y="550">Free AI engineering courses</tspan>
+<tspan x="120" y="610">and tools I built</tspan>
+</text>
+<rect x="120" y="680" width="470" height="84" rx="16" fill="{{accent}}"/>
+<text x="355" y="736" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="{{on-accent}}">Free, public on GitHub</text>
+<text x="120" y="950" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="600" fill="{{muted}}">icode.net</text>
+
+<!-- The path: six numbered steps climbing to the right -->
+<g font-family="Inter, Helvetica, Arial, sans-serif" font-weight="800" text-anchor="middle">
+<polyline points="1130,860 1270,740 1410,620 1550,500 1690,380 1810,260" fill="none" stroke="{{focus}}" stroke-width="4" stroke-dasharray="14 10"/>
+<circle cx="1130" cy="860" r="50" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="3"/>
+<text x="1130" y="876" font-size="44" fill="{{ink}}">1</text>
+<circle cx="1270" cy="740" r="50" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="3"/>
+<text x="1270" y="756" font-size="44" fill="{{ink}}">2</text>
+<circle cx="1410" cy="620" r="50" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="3"/>
+<text x="1410" y="636" font-size="44" fill="{{ink}}">3</text>
+<circle cx="1550" cy="500" r="50" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="3"/>
+<text x="1550" y="516" font-size="44" fill="{{ink}}">4</text>
+<circle cx="1690" cy="380" r="50" fill="{{panel-2}}" stroke="{{focus}}" stroke-width="3"/>
+<text x="1690" y="396" font-size="44" fill="{{ink}}">5</text>
+<circle cx="1810" cy="260" r="56" fill="{{panel-2}}"/>
+<circle cx="1810" cy="260" r="56" fill="{{accent-tint}}" stroke="{{accent}}" stroke-width="4"/>
+<text x="1810" y="276" font-size="44" fill="{{accent-ink}}">6</text>
+<text x="1130" y="960" font-size="30" font-weight="600" fill="{{soft}}">Build a model</text>
+<text x="1866" y="170" text-anchor="end" font-size="30" font-weight="600" fill="{{soft}}">Review with evidence</text>
+</g>
+</svg>

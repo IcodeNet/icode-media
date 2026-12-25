@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<!-- Colours are iCode design-token names in double braces, filled in from design/tokens/dark.json by tools/render.py. -->
+<!-- The learning path as a left-to-right journey: six steps, each with what you do and the project that teaches it. -->
+<defs>
+<radialGradient id="bg" cx="30%" cy="20%" r="75%"><stop offset="0" stop-color="{{page-bg-start}}"/><stop offset="0.6" stop-color="{{page-bg-end}}"/><stop offset="1" stop-color="{{page-bg-end}}"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="{{ink}}" stroke-opacity="0.04"/></pattern>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{{focus}}"/></marker>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#grid)"/>
+
+<g font-family="Inter, Helvetica, Arial, sans-serif">
+<text x="60" y="150" font-size="72" font-weight="900" fill="{{ink}}">One path, six free projects</text>
+<text x="60" y="215" font-size="36" font-weight="600" fill="{{soft}}">Take them left to right, or start where you are</text>
+
+<!-- The single accent element: where to begin -->
+<rect x="60" y="282" width="232" height="60" rx="30" fill="{{accent}}"/>
+<text x="176" y="324" text-anchor="middle" font-size="34" font-weight="800" fill="{{on-accent}}">Start here</text>
+
+<!-- Arrows between the cards -->
+<g stroke="{{focus}}" stroke-width="3" marker-end="url(#arrow)">
+<line x1="345" y1="610" x2="364" y2="610"/>
+<line x1="650" y1="610" x2="669" y2="610"/>
+<line x1="955" y1="610" x2="974" y2="610"/>
+<line x1="1260" y1="610" x2="1279" y2="610"/>
+<line x1="1565" y1="610" x2="1584" y2="610"/>
+</g>
+
+<!-- Cards: 285 wide, 20 apart, starting at x=60 -->
+<g fill="{{panel-2}}" stroke="{{focus}}" stroke-width="2.5">
+<rect x="60" y="380" width="285" height="460" rx="20"/>
+<rect x="365" y="380" width="285" height="460" rx="20"/>
+<rect x="670" y="380" width="285" height="460" rx="20"/>
+<rect x="975" y="380" width="285" height="460" rx="20"/>
+<rect x="1280" y="380" width="285" height="460" rx="20"/>
+<rect x="1585" y="380" width="285" height="460" rx="20"/>
+</g>
+
+<g text-anchor="middle" font-weight="900" font-size="64" fill="{{focus}}">
+<text x="202" y="470">1</text><text x="507" y="470">2</text><text x="812" y="470">3</text>
+<text x="1117" y="470">4</text><text x="1422" y="470">5</text><text x="1727" y="470">6</text>
+</g>
+
+<!-- What you do -->
+<g text-anchor="middle" font-weight="800" font-size="36" fill="{{ink}}">
+<text x="202"><tspan x="202" y="560">Build</tspan><tspan x="202" y="604">a model</tspan></text>
+<text x="507"><tspan x="507" y="560">Prompt and</tspan><tspan x="507" y="604">measure</tspan></text>
+<text x="812"><tspan x="812" y="560">Build</tspan><tspan x="812" y="604">an agent</tspan></text>
+<text x="1117"><tspan x="1117" y="560">Test</tspan><tspan x="1117" y="604">the agent</tspan></text>
+<text x="1422"><tspan x="1422" y="560">Trace and</tspan><tspan x="1422" y="604">protect it</tspan></text>
+<text x="1727"><tspan x="1727" y="560">Review</tspan><tspan x="1727" y="604">changes with</tspan><tspan x="1727" y="648">evidence</tspan></text>
+</g>
+
+<!-- The project that teaches it -->
+<g stroke="{{line}}" stroke-width="2">
+<line x1="90" y1="676" x2="315" y2="676"/><line x1="395" y1="676" x2="620" y2="676"/><line x1="700" y1="676" x2="925" y2="676"/>
+<line x1="1005" y1="676" x2="1230" y2="676"/><line x1="1310" y1="676" x2="1535" y2="676"/><line x1="1615" y1="676" x2="1840" y2="676"/>
+</g>
+<g text-anchor="middle" font-weight="600" font-size="34" fill="{{soft}}">
+<text x="202"><tspan x="202" y="730">Homer AI</tspan></text>
+<text x="507"><tspan x="507" y="730">Prompt</tspan><tspan x="507" y="772">engineering</tspan></text>
+<text x="812"><tspan x="812" y="730">LangChain</tspan><tspan x="812" y="772">and LangGraph</tspan></text>
+<text x="1117"><tspan x="1117" y="730">AI Agents</tspan><tspan x="1117" y="772">and Evals</tspan></text>
+<text x="1422"><tspan x="1422" y="730">iCode</tspan><tspan x="1422" y="772">Bitesize</tspan></text>
+<text x="1727"><tspan x="1727" y="730">Engineering</tspan><tspan x="1727" y="772">Intelligence</tspan><tspan x="1727" y="814">Platform</tspan></text>
+</g>
+
+<text x="60" y="930" font-size="34" font-weight="600" fill="{{soft}}">All free and public on GitHub, with tests you can run</text>
+<text x="1860" y="1010" text-anchor="end" font-size="34" font-weight="700" fill="{{muted}}">icode.net</text>
+</g>
+</svg>
