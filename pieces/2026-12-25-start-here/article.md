@@ -10,9 +10,9 @@ proof: https://github.com/IcodeNet/langchain-langgraph-course
 
 # Start here: free AI engineering courses and tools I built
 
-If you have come here from my newsletter, Becoming a Better Developer, welcome. This page puts the work behind it in one place, in the order I would take it.
+I build AI that people can check, after more than 20 years building software in fintech, banking, Formula One and utilities. This page puts the proof in one place: six free projects, in the order I would take them. If you have come here from my newsletter, Becoming a Better Developer, this is the work behind it.
 
-I have spent more than 20 years building software in fintech, banking, Formula One and utilities. Today I build AI that people can check: assistants that give grounded answers (answers taken from real sources, with the source shown), evals (automatic tests of an AI feature's answers), agents (programs that use a language model to decide what to do next) and MCP tools. MCP, the Model Context Protocol, is a standard way to give AI apps tools.
+What I build today: assistants that give grounded answers (answers taken from real sources, with the source shown), evals (automatic tests of an AI feature's answers), agents (programs that use a language model to decide what to do next) and MCP tools. MCP, the Model Context Protocol, is a standard way to give AI apps tools.
 
 Everything below is free and public on GitHub. The courses run on your own computer with no paid account, and they come with tests, so you can see that your code works instead of taking my word for it.
 
@@ -22,7 +22,7 @@ Everything below is free and public on GitHub. The courses run on your own compu
 
 ### 1. Build a model: Homer AI
 
-Build a small GPT-style model (the same kind of design as the models behind chat assistants, at a tiny size) from scratch on a laptop, trained on Homer's Greek. Then let Claude call your model through MCP. No graphics card needed.
+Build a small GPT-style model (the same kind of design as the models behind chat assistants, at a tiny size) from scratch on a laptop, trained on Homer's Greek. Then let Claude, Anthropic's AI assistant, call your model through MCP. No graphics card needed.
 
 https://github.com/IcodeNet/homer-ai
 
@@ -52,7 +52,7 @@ https://github.com/IcodeNet/icode-bitesize
 
 ### 6. Review changes with evidence: Engineering Intelligence Platform
 
-Open-source review of pull requests (a pull request is a proposed change to code that a team reviews before it goes in), with evidence for every finding. AI advises and rules decide: fixed, written rules settle whether a change can merge, and the AI's comments are advice only. The code is under the MIT licence, a short licence that lets anyone use it.
+Open-source review of pull requests (a pull request is a proposed change to code that a team reviews before it goes in), with evidence from every run. AI advises and rules decide: fixed, written rules settle whether a change can merge, and the AI's comments are advice only. The code is under the MIT licence, a short licence that lets anyone use it.
 
 https://github.com/IcodeNet/icode-engineering-intelligence-platform
 
