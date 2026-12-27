@@ -56,11 +56,34 @@ Open-source review of pull requests (a pull request is a proposed change to code
 
 https://github.com/IcodeNet/icode-engineering-intelligence-platform
 
+## Next: the forward deployed AI engineer track
+
+A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and most build a portfolio project you can show an employer. My second newsletter, Forward Deployed, follows the same path twice a week. The courses are being written module by module alongside it, so each course page shows which lessons are ready today.
+
+1. Production Python for AI engineers: typed, tested Python that a customer's team can keep running. You build a hotel maintenance log.
+   https://github.com/IcodeNet/icode-course-fde-python
+2. Calling frontier models (the largest hosted models, such as Claude and GPT) in production: replies you can check, within a deadline and a budget, using the Anthropic and OpenAI SDKs (their official code libraries). You build a hotel guest message assistant.
+   https://github.com/IcodeNet/icode-course-fde-models
+3. MCP servers and agent skills for customer systems: an agent that proposes changes and waits for a person to approve them. You build a logistics depot coordinator.
+   https://github.com/IcodeNet/icode-course-fde-agents
+4. Retrieval in the enterprise: search that only ever shows a person the documents they are allowed to see. You build a council policy search.
+   https://github.com/IcodeNet/icode-course-fde-retrieval
+5. Eval gates and production monitoring: tests that block a bad release, and tracing once it is live. You build a quality gate for a logistics firm.
+   https://github.com/IcodeNet/icode-course-fde-evals
+6. Data pipelines for AI: files that arrive messy, checked against a written data contract (an agreed list of the columns, types and rules a file must meet) before anything reads them. You build an invoice auditor.
+   https://github.com/IcodeNet/icode-course-fde-data
+7. Ship it in the customer's environment: containers (a packaged app that runs the same way on any machine), settings and health checks that the customer's IT team will accept. You build a law firm's intake assistant.
+   https://github.com/IcodeNet/icode-course-fde-ship
+8. The field engagement capstone: a whole engagement from the first interview to handing the system over. You build a travel supplier contract extractor.
+   https://github.com/IcodeNet/icode-course-fde-capstone
+
 ## Where to start
 
 New to AI? Start with Homer AI, to see how a model works inside, or with prompt engineering, to get reliable answers from a model this week.
 
 Building agents? Take LangChain and LangGraph, then AI Agents and Evals, so you can prove your agent does what you meant.
+
+Want to build AI inside other companies' businesses? Take the forward deployed track in order, starting with Production Python for AI engineers.
 
 Leading a team? Try the Engineering Intelligence Platform on one repository. It starts in advisory mode: it comments on pull requests and blocks nothing until you choose.
 
