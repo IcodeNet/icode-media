@@ -3,8 +3,9 @@ title: Start here: free AI engineering courses and tools I built
 date: 2026-12-25
 audience: Readers of the newsletter Becoming a Better Developer who visit the owner's LinkedIn profile, and hiring managers for senior or staff AI engineer roles
 platforms: [LinkedIn]
-status: draft
+status: published
 parts: [article, cover, post]
+published: https://lnkd.in/p/dPUnDqMV (LinkedIn, 27 Dec 2026)
 music: none
 voice: none
 ---
