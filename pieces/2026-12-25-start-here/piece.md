@@ -35,8 +35,8 @@ Re-check these if any README changes before publishing.
 
 ## Before publishing
 
-- **Status is draft.** The owner reviews, merges and publishes it himself.
-- **Link:** replace the `LINK` line in [post.md](post.md) with the article's link once it is live.
+- **Status is published** (27 Dec 2026, https://lnkd.in/p/dPUnDqMV).
+- **Link:** [post.md](post.md) carries the published article link.
 - **LinkedIn images:** upload [cover.png](cover.png) as the article cover and [path.png](path.png) at `[IMAGE 1]`.
 - **Newsletter day:** the article says the newsletter comes out every Thursday; change it if the day changes.
 - **Licence wording:** only the Engineering Intelligence Platform is called open source; the LangChain and LangGraph course and the prompt engineering course are free to use but may not be copied or republished.
