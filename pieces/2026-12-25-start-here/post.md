@@ -1,6 +1,6 @@
 # Post: Start here
 
-A draft for the owner to edit and publish from his personal profile, in his own voice ("I"). It shares the article. Replace the LINK line with the article's link once the article is live.
+A draft for the owner to edit and publish from his personal profile, in his own voice ("I"). It shares the article. The link below is the published article (27 Dec 2026).
 
 ## LinkedIn
 
@@ -15,4 +15,4 @@ If you read my newsletter, Becoming a Better Developer, this is the work behind 
 
 #AIEngineering #AIAgents #Evals
 
-LINK
+https://lnkd.in/p/dPUnDqMV
