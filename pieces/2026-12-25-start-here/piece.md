@@ -5,7 +5,8 @@ audience: Readers of the newsletter Becoming a Better Developer who visit the ow
 platforms: [LinkedIn]
 status: published
 parts: [article, cover, post]
-published: https://lnkd.in/p/dPUnDqMV (LinkedIn, 27 Dec 2026)
+published: 2026-12-27
+published_urls: [https://lnkd.in/p/dPUnDqMV]
 music: none
 voice: none
 ---
