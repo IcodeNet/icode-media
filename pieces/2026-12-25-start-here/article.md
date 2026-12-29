@@ -58,7 +58,7 @@ https://github.com/IcodeNet/icode-engineering-intelligence-platform
 
 ## Next: the forward deployed AI engineer track
 
-A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and ends with an advanced capstone: a portfolio project in its own repository that you can show an employer, linked below. Seven of the eight courses are complete. Data pipelines for AI has its first seven modules ready; its last two, reconciliation and the capstone, are labelled "Coming next".
+A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and ends with an advanced capstone: a portfolio project in its own repository that you can show an employer, linked below. Seven of the eight courses are complete. Data pipelines for AI has its first seven modules ready; its last two, reconciliation and the capstone, are coming next.
 
 1. Production Python for AI engineers: typed, tested Python that a customer's team can keep running. You build a hotel maintenance log.
    https://github.com/IcodeNet/icode-course-fde-python
