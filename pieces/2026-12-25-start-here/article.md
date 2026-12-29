@@ -58,24 +58,38 @@ https://github.com/IcodeNet/icode-engineering-intelligence-platform
 
 ## Next: the forward deployed AI engineer track
 
-A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and most build a portfolio project you can show an employer. My second newsletter, Forward Deployed, follows the same path twice a week. The courses are being written module by module alongside it, so each course page shows which lessons are ready today.
+A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and most build a portfolio project you can show an employer. All eight courses are now published on GitHub, and each one ends with an advanced capstone: a portfolio project in its own repository, linked below.
 
 1. Production Python for AI engineers: typed, tested Python that a customer's team can keep running. You build a hotel maintenance log.
    https://github.com/IcodeNet/icode-course-fde-python
+   Portfolio project: https://github.com/IcodeNet/icode-hotel-ops-log
 2. Calling frontier models (the largest hosted models, such as Claude and GPT) in production: replies you can check, within a deadline and a budget, using the Anthropic and OpenAI SDKs (their official code libraries). You build a hotel guest message assistant.
    https://github.com/IcodeNet/icode-course-fde-models
+   Portfolio project: https://github.com/IcodeNet/icode-hotel-guest-assistant
 3. MCP servers and agent skills for customer systems: an agent that proposes changes and waits for a person to approve them. You build a logistics depot coordinator.
    https://github.com/IcodeNet/icode-course-fde-agents
+   Portfolio project: https://github.com/IcodeNet/icode-logistics-depot-coordinator
 4. Retrieval in the enterprise: search that only ever shows a person the documents they are allowed to see. You build a council policy search.
    https://github.com/IcodeNet/icode-course-fde-retrieval
+   Portfolio project: https://github.com/IcodeNet/icode-council-policy-search
 5. Eval gates and production monitoring: tests that block a bad release, and tracing once it is live. You build a quality gate for a logistics firm.
    https://github.com/IcodeNet/icode-course-fde-evals
+   Portfolio project: https://github.com/IcodeNet/icode-logistics-quality-gate
 6. Data pipelines for AI: files that arrive messy, checked against a written data contract (an agreed list of the columns, types and rules a file must meet) before anything reads them. You build an invoice auditor.
    https://github.com/IcodeNet/icode-course-fde-data
+   Portfolio project: https://github.com/IcodeNet/icode-logistics-invoice-auditor
 7. Ship it in the customer's environment: containers (a packaged app that runs the same way on any machine), settings and health checks that the customer's IT team will accept. You build a law firm's intake assistant.
    https://github.com/IcodeNet/icode-course-fde-ship
+   Portfolio project: https://github.com/IcodeNet/icode-law-intake-assistant
 8. The field engagement capstone: a whole engagement from the first interview to handing the system over. You build a travel supplier contract extractor.
    https://github.com/IcodeNet/icode-course-fde-capstone
+   Portfolio project: https://github.com/IcodeNet/icode-travel-supplier-extractor
+
+## The Forward Deployed newsletter
+
+My second newsletter, Forward Deployed, starts on Saturday 2 January 2027. It comes out every Tuesday and Saturday at 08:00 UK time, and the first run is ten editions, to Tuesday 2 February.
+
+Its goal is to teach the forward deployed engineer's job in technical depth, one part per edition: finding the real problem, building on the customer's own systems and data, taking it into production, and staying until the customer's team has adopted it. It is more technical than Becoming a Better Developer, with short Python snippets, and every customer in it is fictional and labelled so. The editions link to the courses that teach their topics, so the newsletter and the track follow the same path.
 
 ## Where to start
 
@@ -92,5 +106,7 @@ Leading a team? Try the Engineering Intelligence Platform on one repository. It 
 I write Becoming a Better Developer every Thursday. You can subscribe here:
 
 https://www.linkedin.com/newsletters/becoming-a-better-developer-7538647444075712513/
+
+Forward Deployed comes out every Tuesday and Saturday from 2 January 2027. You can subscribe to it from my LinkedIn profile.
 
 I am also looking for my next senior or staff AI engineer role, with a team that ships AI people can trust. If that sounds like your team, a message here on LinkedIn is very welcome. And if one of these courses helps you, I would like to hear which one.
