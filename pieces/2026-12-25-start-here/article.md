@@ -58,7 +58,7 @@ https://github.com/IcodeNet/icode-engineering-intelligence-platform
 
 ## Next: the forward deployed AI engineer track
 
-A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and most build a portfolio project you can show an employer. All eight courses are now published on GitHub, and each one ends with an advanced capstone: a portfolio project in its own repository, linked below.
+A forward deployed engineer works inside a customer's business and builds AI that its own staff then run. These eight free courses teach that job, in order. Each course opens with what it builds and why, and ends with an advanced capstone: a portfolio project in its own repository that you can show an employer, linked below. Seven of the eight courses are complete. Data pipelines for AI has its first seven modules ready; its last two, reconciliation and the capstone, are labelled "Coming next".
 
 1. Production Python for AI engineers: typed, tested Python that a customer's team can keep running. You build a hotel maintenance log.
    https://github.com/IcodeNet/icode-course-fde-python
@@ -75,7 +75,7 @@ A forward deployed engineer works inside a customer's business and builds AI tha
 5. Eval gates and production monitoring: tests that block a bad release, and tracing once it is live. You build a quality gate for a logistics firm.
    https://github.com/IcodeNet/icode-course-fde-evals
    Portfolio project: https://github.com/IcodeNet/icode-logistics-quality-gate
-6. Data pipelines for AI: files that arrive messy, checked against a written data contract (an agreed list of the columns, types and rules a file must meet) before anything reads them. You build an invoice auditor.
+6. Data pipelines for AI: files that arrive messy, checked against a written data contract (an agreed list of the columns, types and rules a file must meet) before anything reads them. You build an invoice auditor (Coming next: its capstone module).
    https://github.com/IcodeNet/icode-course-fde-data
    Portfolio project: https://github.com/IcodeNet/icode-logistics-invoice-auditor
 7. Ship it in the customer's environment: containers (a packaged app that runs the same way on any machine), settings and health checks that the customer's IT team will accept. You build a law firm's intake assistant.
@@ -107,6 +107,6 @@ I write Becoming a Better Developer every Thursday. You can subscribe here:
 
 https://www.linkedin.com/newsletters/becoming-a-better-developer-7538647444075712513/
 
-Forward Deployed comes out every Tuesday and Saturday from 2 January 2027. You can subscribe to it from my LinkedIn profile.
+You can subscribe to Forward Deployed from my LinkedIn profile from Wednesday 30 December, ahead of the first edition.
 
 I am also looking for my next senior or staff AI engineer role, with a team that ships AI people can trust. If that sounds like your team, a message here on LinkedIn is very welcome. And if one of these courses helps you, I would like to hear which one.
